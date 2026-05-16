@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Практика — 0to160 | Тренировка всех типов DET</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#58cc02;--green2:#46a302;--green-pale:#e5f9d0;--blue:#1cb0f6;--blue-pale:#ddf4ff;--purple:#ce82ff;--purple-pale:#f0d9ff;--gold:#ffc800;--gold-pale:#fff0a0;--red:#ff4b4b;--red-pale:#ffd9d9;--navy:#131f24;--gray:#afafaf;--gray2:#f7f7f7;--gray3:#e5e5e5;--tx:#3c3c3c;--r:16px;--r-sm:12px;--r-pill:100px;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito Sans',sans-serif;background:var(--gray2);color:var(--tx)}
+a{text-decoration:none;color:inherit}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:#fff;border-bottom:2px solid var(--gray3);padding:0 20px}
+.nav-in{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:8px}
+.logo span{color:var(--green)}
+.nav-right{display:flex;gap:10px}
+.btn-nav{font-size:14px;font-weight:700;color:var(--blue);border:2px solid var(--blue);padding:9px 20px;border-radius:var(--r-pill);transition:all .15s;text-transform:uppercase;letter-spacing:.04em}
+.btn-nav:hover{background:var(--blue);color:#fff}
+
+.page{padding:80px 20px 60px;min-height:100vh}
+.page-in{max-width:1100px;margin:0 auto}
+
+/* HERO */
+.practice-hero{background:#fff;border-radius:var(--r);border:2px solid var(--gray3);padding:32px;margin-bottom:24px;box-shadow:0 2px 0 var(--gray3);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.practice-hero h1{font-family:'Nunito',sans-serif;font-size:28px;font-weight:900;color:var(--navy);margin-bottom:6px}
+.practice-hero p{font-size:15px;font-weight:600;color:var(--gray)}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hero-chip{font-size:12px;font-weight:800;padding:5px 12px;border-radius:var(--r-pill);display:flex;align-items:center;gap:5px}
+
+/* TABS */
+.tab-nav{display:flex;gap:4px;background:#fff;border-radius:var(--r);border:2px solid var(--gray3);padding:6px;margin-bottom:20px;overflow-x:auto;box-shadow:0 2px 0 var(--gray3)}
+.tab-btn{font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;padding:10px 18px;border-radius:var(--r-sm);border:none;cursor:pointer;transition:all .2s;white-space:nowrap;color:var(--gray);background:transparent;text-transform:uppercase;letter-spacing:.04em}
+.tab-btn.active{background:var(--navy);color:#fff}
+.tab-btn:hover:not(.active){background:var(--gray2);color:var(--tx)}
+
+/* PRACTICE AREA */
+.practice-area{display:none}
+.practice-area.active{display:block}
+
+/* QUESTION CARD */
+.q-wrap{background:#fff;border:2px solid var(--gray3);border-radius:var(--r);padding:28px;box-shadow:0 2px 0 var(--gray3);margin-bottom:16px}
+.q-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.q-tag{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:5px 14px;border-radius:var(--r-pill)}
+.q-difficulty{font-size:12px;font-weight:800;color:var(--gray)}
+.q-streak{font-size:13px;font-weight:800;color:var(--gold)}
+.q-prompt{font-size:17px;font-weight:700;color:var(--navy);line-height:1.6;margin-bottom:20px}
+.q-text-passage{font-size:16px;font-weight:600;color:var(--navy);line-height:2;background:var(--gray2);border-radius:var(--r-sm);padding:20px;margin-bottom:20px}
+.q-blank-span{display:inline-block;min-width:110px;border-bottom:3px solid var(--green);text-align:center;font-weight:800;color:var(--green);padding:0 6px}
+
+/* CHOICES */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.choice{background:#fff;border:2px solid var(--gray3);border-radius:var(--r-sm);padding:14px 18px;font-size:15px;font-weight:700;color:var(--tx);cursor:pointer;transition:all .2s;text-align:left;box-shadow:0 2px 0 var(--gray3)}
+.choice:hover:not(:disabled){border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 0 var(--blue-pale)}
+.choice.selected{border-color:var(--blue);background:var(--blue-pale);color:var(--blue)}
+.choice.correct{border-color:var(--green);background:var(--green-pale);color:var(--green2);box-shadow:0 2px 0 var(--green2)}
+.choice.wrong{border-color:var(--red);background:var(--red-pale);color:var(--red)}
+.choice:disabled{cursor:default;transform:none}
+
+/* WORD GRID */
+.word-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.word-pill{background:#fff;border:2px solid var(--gray3);border-radius:var(--r-pill);padding:10px 20px;font-size:15px;font-weight:700;color:var(--tx);cursor:pointer;transition:all .2s;box-shadow:0 2px 0 var(--gray3)}
+.word-pill:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}
+.word-pill.real{border-color:var(--green);background:var(--green-pale);color:var(--green2)}
+.word-pill.fake{border-color:var(--red);background:var(--red-pale);color:var(--red);text-decoration:line-through}
+.word-pill.correct{border-color:var(--green);background:var(--green-pale);color:var(--green2)}
+.word-pill.wrong{border-color:var(--red);background:var(--red-pale);color:var(--red)}
+.word-pill:disabled{cursor:default;transform:none}
+
+/* TEXTAREA */
+.prac-textarea{width:100%;border:2px solid var(--gray3);border-radius:var(--r-sm);padding:14px;font-size:15px;font-weight:600;font-family:'Nunito Sans',sans-serif;resize:vertical;transition:border-color .2s;color:var(--tx);min-height:110px}
+.prac-textarea:focus{outline:none;border-color:var(--blue)}
+.char-row{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--gray);margin-top:6px}
+
+/* SPEAK */
+.speak-box{background:var(--gray2);border-radius:var(--r-sm);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:16px}
+.mic-circle{width:72px;height:72px;border-radius:50%;background:var(--green);border:none;font-size:32px;cursor:pointer;box-shadow:0 4px 0 var(--green2);transition:all .2s;display:flex;align-items:center;justify-content:center}
+.mic-circle:hover{transform:scale(1.05)}
+.mic-circle.rec{background:var(--red);box-shadow:0 4px 0 #c00;animation:rpulse 1s ease-in-out infinite}
+.mic-circle.done{background:var(--blue);box-shadow:0 4px 0 #0a8fc4}
+@keyframes rpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.mic-label{font-size:13px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.06em}
+.waves{display:flex;align-items:center;gap:3px;height:36px}
+.wb{width:4px;background:var(--green);border-radius:2px;animation:wv 1s ease-in-out infinite}
+.wb:nth-child(1){height:18px;animation-delay:0s}.wb:nth-child(2){height:30px;animation-delay:.1s}.wb:nth-child(3){height:24px;animation-delay:.2s}.wb:nth-child(4){height:36px;animation-delay:.3s}.wb:nth-child(5){height:20px;animation-delay:.4s}.wb:nth-child(6){height:30px;animation-delay:.5s}.wb:nth-child(7){height:16px;animation-delay:.6s}
+@keyframes wv{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.35)}}
+.waves.hidden{display:none}
+
+/* AUDIO */
+.audio-box{background:var(--navy);border-radius:var(--r-sm);padding:20px;display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.audio-play{background:var(--green);border:none;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;flex-shrink:0;box-shadow:0 3px 0 var(--green2);transition:all .2s}
+.audio-play:hover{transform:scale(1.05)}
+.audio-play.played{background:var(--blue);box-shadow:0 3px 0 #0a8fc4}
+.audio-info{flex:1}
+.audio-label{font-size:12px;font-weight:800;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.audio-hint{font-size:14px;font-weight:700;color:rgba(255,255,255,.7);line-height:1.5}
+
+/* FILL BLANK INLINE */
+.fill-sentence{font-size:17px;font-weight:600;color:var(--navy);line-height:2.2;margin-bottom:12px}
+.fill-input{border:none;border-bottom:3px solid var(--navy);background:transparent;font-size:17px;font-weight:700;font-family:'Nunito Sans',sans-serif;color:var(--navy);min-width:90px;padding:2px 4px;text-align:center;transition:border-color .2s}
+.fill-input:focus{outline:none;border-color:var(--green)}
+.fill-input.ok{border-color:var(--green);color:var(--green2)}
+.fill-input.err{border-color:var(--red);color:var(--red)}
+
+/* FEEDBACK */
+.feedback{padding:14px 18px;border-radius:var(--r-sm);font-size:14px;font-weight:700;line-height:1.6;margin-top:12px;display:none}
+.feedback.ok{background:var(--green-pale);border:2px solid var(--green);color:var(--green2);display:block}
+.feedback.err{background:var(--red-pale);border:2px solid var(--red);color:var(--red);display:block}
+
+/* BUTTONS */
+.btn-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.btn-check{font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;background:var(--green);color:#fff;border:none;padding:13px 28px;border-radius:var(--r-pill);cursor:pointer;box-shadow:0 3px 0 var(--green2);transition:all .15s;text-transform:uppercase;letter-spacing:.06em}
+.btn-check:hover{background:var(--green2);transform:translateY(-1px)}
+.btn-check:active{transform:translateY(2px);box-shadow:none}
+.btn-check:disabled{background:var(--gray);box-shadow:0 3px 0 #999;cursor:not-allowed}
+.btn-next{font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;background:var(--blue);color:#fff;border:none;padding:13px 28px;border-radius:var(--r-pill);cursor:pointer;box-shadow:0 3px 0 #0a8fc4;transition:all .15s;text-transform:uppercase;letter-spacing:.06em}
+.btn-next:hover{transform:translateY(-1px)}
+.btn-skip{font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;background:transparent;color:var(--gray);border:2px solid var(--gray3);padding:13px 20px;border-radius:var(--r-pill);cursor:pointer;transition:all .15s}
+.btn-skip:hover{border-color:var(--gray);color:var(--tx)}
+
+/* STREAK / SCORE */
+.score-bar{background:#fff;border:2px solid var(--gray3);border-radius:var(--r);padding:16px 24px;display:flex;align-items:center;gap:24px;margin-bottom:20px;box-shadow:0 2px 0 var(--gray3);flex-wrap:wrap}
+.score-item{display:flex;align-items:center;gap:8px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;color:var(--navy)}
+.score-item .icon{font-size:20px}
+.score-label{font-size:11px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;margin-top:1px;font-family:'Nunito Sans',sans-serif;line-height:1}
+
+/* TIP BOX */
+.tip-box{background:var(--green-pale);border:2px solid var(--green);border-radius:var(--r-sm);padding:14px 18px;font-size:13px;font-weight:700;color:var(--green2);line-height:1.6;margin-bottom:16px}
+.example-good{background:var(--navy);border-radius:var(--r-sm);padding:16px;margin-top:12px}
+.example-good .elabel{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin-bottom:6px;display:block}
+.example-good p{font-size:14px;font-weight:700;color:#fff;line-height:1.6}
+
+/* LOCKED OVERLAY */
+.locked-overlay{background:#fff;border:2px solid var(--gray3);border-radius:var(--r);padding:48px 24px;text-align:center;box-shadow:0 2px 0 var(--gray3)}
+.locked-overlay h3{font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--navy);margin:16px 0 8px}
+.locked-overlay p{font-size:15px;font-weight:600;color:var(--gray);margin-bottom:24px;line-height:1.6}
+.btn-buy{display:inline-block;background:var(--green);color:#fff;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;padding:14px 32px;border-radius:var(--r-pill);box-shadow:0 3px 0 var(--green2);transition:all .15s;text-transform:uppercase;letter-spacing:.06em}
+.btn-buy:hover{background:var(--green2);transform:translateY(-1px)}
+
+@media(max-width:640px){.choices{grid-template-columns:1fr}.tab-btn{font-size:11px;padding:8px 12px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="logo">🦉 0<span>to</span>160</a>
+    <div class="nav-right">
+      <a href="mock-test.html" class="btn-nav">Пробный тест</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="page-in">
+
+    <!-- HERO -->
+    <div class="practice-hero">
+      <div>
+        <h1>✏️ Практика</h1>
+        <p>Тренируй каждый тип вопроса DET. Первые 3 типа бесплатно.</p>
+        <div class="hero-chips">
+          <div class="hero-chip" style="background:var(--green-pale);color:var(--green2)">📖 Чтение</div>
+          <div class="hero-chip" style="background:var(--blue-pale);color:#0a7ab8">✍️ Письмо</div>
+          <div class="hero-chip" style="background:var(--purple-pale);color:#7a00b8">🎤 Говорение</div>
+          <div class="hero-chip" style="background:var(--red-pale);color:#c00">👂 Аудирование</div>
+          <div class="hero-chip" style="background:var(--gold-pale);color:#9a7a00">🔤 Словарный</div>
+        </div>
+      </div>
+      <div>
+        <div class="score-item" style="font-size:24px">🔥 <span id="streak-count">0</span> <span class="score-label">Серия<br>правильных</span></div>
+      </div>
+    </div>
+
+    <!-- SCORE BAR -->
+    <div class="score-bar">
+      <div class="score-item"><span class="icon">✅</span><div><div id="correct-count">0</div><div class="score-label">Правильно</div></div></div>
+      <div class="score-item"><span class="icon">❌</span><div><div id="wrong-count">0</div><div class="score-label">Неверно</div></div></div>
+      <div class="score-item"><span class="icon">💯</span><div><div id="accuracy">—</div><div class="score-label">Точность</div></div></div>
+      <div class="score-item"><span class="icon">📊</span><div><div id="total-count">0</div><div class="score-label">Всего</div></div></div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab('rc')">📖 Read & Complete</button>
+      <button class="tab-btn" onclick="switchTab('rw')">🔤 Real Words</button>
+      <button class="tab-btn" onclick="switchTab('wp')">✍️ Write Photo</button>
+      <button class="tab-btn" onclick="switchTab('lt')">👂 Listen & Type</button>
+      <button class="tab-btn" onclick="switchTab('wt')">📝 Write Topic</button>
+      <button class="tab-btn" onclick="switchTab('sp')">🎤 Speak Photo</button>
+      <button class="tab-btn" onclick="switchTab('st')">🎙️ Speak Topic</button>
+      <button class="tab-btn" onclick="switchTab('ra')">📢 Read Aloud</button>
+      <button class="tab-btn" onclick="switchTab('fb')">✏️ Fill Blanks</button>
+    </div>
+
+    <!-- ===== READ & COMPLETE ===== -->
+    <div class="practice-area active" id="tab-rc"></div>
+
+    <!-- ===== REAL WORDS ===== -->
+    <div class="practice-area" id="tab-rw"></div>
+
+    <!-- ===== WRITE PHOTO ===== -->
+    <div class="practice-area" id="tab-wp"></div>
+
+    <!-- ===== LISTEN & TYPE (LOCKED) ===== -->
+    <div class="practice-area" id="tab-lt">
+      <div class="locked-overlay">
+        <div style="font-size:64px">🔒</div>
+        <h3>Listen & Type — Полный доступ</h3>
+        <p>Эта практика включает 50+ аудио-заданий с реальными DET-фразами.<br>Доступно при покупке полного курса.</p>
+        <a href="https://wa.me/+77772327571?text=Хочу+купить+0to160+практику" class="btn-buy">Купить доступ — 19 900 ₸ →</a>
+      </div>
+    </div>
+
+    <!-- ===== WRITE TOPIC (LOCKED) ===== -->
+    <div class="practice-area" id="tab-wt">
+      <div class="locked-overlay">
+        <div style="font-size:64px">🔒</div>
+        <h3>Write About the Topic — Полный доступ</h3>
+        <p>100+ тем для эссе с примерами ответов на 160 баллов, шаблонами и разбором.</p>
+        <a href="https://wa.me/+77772327571?text=Хочу+купить+0to160+практику" class="btn-buy">Купить доступ — 19 900 ₸ →</a>
+      </div>
+    </div>
+
+    <!-- ===== SPEAK PHOTO (LOCKED) ===== -->
+    <div class="practice-area" id="tab-sp">
+      <div class="locked-overlay">
+        <div style="font-size:64px">🔒</div>
+        <h3>Speak About the Photo — Полный доступ</h3>
+        <p>60+ фотографий с шаблонами ответов, оценкой и разбором типичных ошибок.</p>
+        <a href="https://wa.me/+77772327571?text=Хочу+купить+0to160+практику" class="btn-buy">Купить доступ — 19 900 ₸ →</a>
+      </div>
+    </div>
+
+    <!-- ===== SPEAK TOPIC (LOCKED) ===== -->
+    <div class="practice-area" id="tab-st">
+      <div class="locked-overlay">
+        <div style="font-size:64px">🔒</div>
+        <h3>Speak About the Topic — Полный доступ</h3>
+        <p>80+ тем с шаблонами, примерами на 160 и стратегией 3-минутного монолога.</p>
+        <a href="https://wa.me/+77772327571?text=Хочу+купить+0to160+практику" class="btn-buy">Купить доступ — 19 900 ₸ →</a>
+      </div>
+    </div>
+
+    <!-- ===== READ ALOUD (LOCKED) ===== -->
+    <div class="practice-area" id="tab-ra">
+      <div class="locked-overlay">
+        <div style="font-size:64px">🔒</div>
+        <h3>Read Aloud — Полный доступ</h3>
+        <p>50+ текстов с разметкой по ударению, паузам и интонации. Запись и сравнение.</p>
+        <a href="https://wa.me/+77772327571?text=Хочу+купить+0to160+практику" class="btn-buy">Купить доступ — 19 900 ₸ →</a>
+      </div>
+    </div>
+
+    <!-- ===== FILL BLANKS (LOCKED) ===== -->
+    <div class="practice-area" id="tab-fb">
+      <div class="locked-overlay">
+        <div style="font-size:64px">🔒</div>
+        <h3>Fill in the Blanks — Полный доступ</h3>
+        <p>100+ предложений с объяснениями грамматических правил и типичных ошибок DET.</p>
+        <a href="https://wa.me/+77772327571?text=Хочу+купить+0to160+практику" class="btn-buy">Купить доступ — 19 900 ₸ →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ============================================================
+// SCORE STATE
+// ============================================================
+let correct=0,wrong=0,streak=0;
+function updateScore(isCorrect){
+  if(isCorrect){correct++;streak++;}else{wrong++;streak=0;}
+  document.getElementById('correct-count').textContent=correct;
+  document.getElementById('wrong-count').textContent=wrong;
+  document.getElementById('streak-count').textContent=streak;
+  const total=correct+wrong;
+  document.getElementById('total-count').textContent=total;
+  document.getElementById('accuracy').textContent=total?Math.round((correct/total)*100)+'%':'—';
+}
+
+// ============================================================
+// READ & COMPLETE DATA (30 questions)
+// ============================================================
+const RC_QUESTIONS = [
+  {text:'Scientists have made a remarkable {BLANK} that could change our understanding of the universe.',opts:['discovment','discovery','discovation','discovly'],ans:1,exp:'Discovery (открытие) — существительное от "discover". Суффикс -ery: discover → discovery.'},
+  {text:'The professor was known for her {BLANK} lectures that kept students engaged throughout the semester.',opts:['fascinated','fascinating','fascination','fascinatedly'],ans:1,exp:'Fascinating (увлекательный) — причастие-прилагательное. Описывает существительное "lectures".'},
+  {text:'The company announced it would {BLANK} its operations to three new countries by the end of the year.',opts:['expansive','expanse','expand','expandment'],ans:2,exp:'Expand (расширить) — нужен глагол. "would expand" = would + base form.'},
+  {text:'Despite initial {BLANK}, the new policy was eventually accepted by most stakeholders.',opts:['resistant','resistance','resistancy','resisting'],ans:1,exp:'Resistance (сопротивление) — существительное. "Initial resistance" = первоначальное сопротивление.'},
+  {text:'The research findings were {BLANK} consistent with the original hypothesis.',opts:['remarkable','remarkably','remarked','remark'],ans:1,exp:'Remarkably (замечательно) — наречие, модифицирует прилагательное "consistent".'},
+  {text:'Her {BLANK} approach to problem-solving made her invaluable to the research team.',opts:['innovation','innovated','innovative','innovately'],ans:2,exp:'Innovative (новаторский) — прилагательное перед существительным "approach".'},
+  {text:'The government implemented new regulations to {BLANK} environmental pollution.',opts:['address','adressment','addressing','addressal'],ans:0,exp:'"Address a problem/issue" — устойчивое выражение: решать/рассматривать проблему.'},
+  {text:'The findings of the study were {BLANK} by three independent research institutions.',opts:['confirment','confirming','confirmed','confirmly'],ans:2,exp:'Confirmed — пассивный залог Past Participle. "were confirmed by" = были подтверждены.'},
+  {text:'The new technology has significantly {BLANK} the efficiency of the manufacturing process.',opts:['improved','improvement','improving','improvedly'],ans:0,exp:'"Has improved" — Present Perfect. Нужен Past Participle после "has".'},
+  {text:'Climate change poses a significant {BLANK} to biodiversity around the world.',opts:['threaten','threatening','threat','threatened'],ans:2,exp:'Threat (угроза) — существительное. "poses a threat to" = представляет угрозу для.'},
+  {text:'The {BLANK} of the new bridge took three years and cost millions of dollars.',opts:['constructed','constructive','construction','constructing'],ans:2,exp:'Construction (строительство) — существительное. "The construction of" = строительство чего-либо.'},
+  {text:'She gave a {BLANK} speech that moved the entire audience to tears.',opts:['powerfully','powerful','powerness','powering'],ans:1,exp:'Powerful (мощный) — прилагательное перед существительным "speech".'},
+  {text:'The data clearly {BLANK} a strong correlation between diet and health outcomes.',opts:['demonstrates','demonstration','demonstrative','demonstrably'],ans:0,exp:'"Demonstrates" — глагол 3-го лица единственного числа. "The data demonstrates" (data как ед.ч.).'},
+  {text:'The museum\'s new exhibition attracted an {BLANK} number of visitors from around the world.',opts:['unprecedentedly','unprecedented','unprecedence','unprecede'],ans:1,exp:'Unprecedented (беспрецедентный) — прилагательное. Перед существительным "number".'},
+  {text:'Researchers are currently {BLANK} the potential benefits of the new compound.',opts:['investigate','investigation','investigating','investigated'],ans:2,exp:'"Are investigating" — Present Continuous. "are + verb-ing".'},
+];
+
+const RW_QUESTIONS = [
+  {words:[{w:'eloquent',r:true},{w:'flurious',r:false},{w:'ambiguous',r:true},{w:'gromulent',r:false},{w:'tenacious',r:true},{w:'blortive',r:false},{w:'ephemeral',r:true},{w:'crumptious',r:false},{w:'ubiquitous',r:true}]},
+  {words:[{w:'loquacious',r:true},{w:'snarfulous',r:false},{w:'perspicuous',r:true},{w:'munificent',r:true},{w:'cromulent',r:false},{w:'sycophant',r:true},{w:'absquatulate',r:true},{w:'flimflam',r:true},{w:'snorglax',r:false}]},
+  {words:[{w:'garrulous',r:true},{w:'plortive',r:false},{w:'ebullient',r:true},{w:'fastidious',r:true},{w:'snurfy',r:false},{w:'pragmatic',r:true},{w:'bloviate',r:true},{w:'crumbo',r:false},{w:'sagacious',r:true}]},
+  {words:[{w:'nefarious',r:true},{w:'glorbnik',r:false},{w:'perspicacity',r:true},{w:'truculent',r:true},{w:'flurble',r:false},{w:'acrimony',r:true},{w:'snargle',r:false},{w:'magnanimous',r:true},{w:'discombobulate',r:true}]},
+  {words:[{w:'verisimilitude',r:true},{w:'blorfing',r:false},{w:'ineffable',r:true},{w:'propitious',r:true},{w:'snargulous',r:false},{w:'mellifluous',r:true},{w:'turgid',r:true},{w:'brumby',r:true},{w:'frumious',r:false}]},
+];
+
+const WP_QUESTIONS = [
+  {emoji:'🌆',desc:'Busy city street with people and traffic',tip:'Используй Present Continuous: "pedestrians are rushing...", "vehicles are navigating..."',example:'A busy urban street is filled with pedestrians navigating their way through heavy traffic during what appears to be the evening rush hour.'},
+  {emoji:'🔬',desc:'Scientist in a laboratory conducting an experiment',tip:'Академическая лексика: "conducts an experiment", "analyzes samples", "laboratory setting".',example:'A scientist wearing protective gear carefully analyzes specimens under a high-powered microscope in a sterile research laboratory.'},
+  {emoji:'📚',desc:'Student studying at a library',tip:'Опиши действие + обстановку. Избегай "There is a person" — слишком просто.',example:'A diligent student is deeply focused on reading a thick textbook at a wooden library desk, surrounded by towering bookshelves.'},
+  {emoji:'🌿',desc:'Green park with benches and trees',tip:'Детали окружения делают ответ сильнее: "dappled sunlight", "lush foliage", "serene atmosphere".',example:'A tranquil urban park bathed in afternoon sunlight features empty wooden benches surrounded by lush green trees, offering a peaceful retreat from the city.'},
+  {emoji:'🏃',desc:'Person running on a mountain trail',tip:'Динамика: используй participle clauses — "a runner navigating the rocky path..."',example:'An athletic runner navigates a winding mountain trail at sunrise, surrounded by dramatic rocky terrain and expansive valley views below.'},
+  {emoji:'👨‍💻',desc:'Person working on a computer in an office',tip:'"A professional is working..." + детали: "typing", "reviewing documents", "open workspace".',example:'A focused professional is actively typing on a laptop computer in a modern open-plan office, with colleagues working in the background.'},
+];
+
+// ============================================================
+// RENDER FUNCTIONS
+// ============================================================
+let rcIdx=0, rwIdx=0, wpIdx=0;
+let rcAnswered=false, rwAnswered=false, wpAnswered=false;
+const rwSelected=new Set();
+
+function renderRC(){
+  const q=RC_QUESTIONS[rcIdx % RC_QUESTIONS.length];
+  const textHtml=q.text.replace('{BLANK}','<span class="q-blank-span">_______</span>');
+  const opts=q.opts.map((o,i)=>`<button class="choice" id="rc-c${i}" onclick="checkRC(${i})">${o}</button>`).join('');
+  document.getElementById('tab-rc').innerHTML=`
+    <div class="tip-box">💡 <strong>Read & Complete:</strong> Читай всё предложение целиком, потом смотри на пропуск. Контекст + суффиксы = правильный ответ.</div>
+    <div class="q-wrap">
+      <div class="q-header">
+        <div class="q-tag" style="background:var(--green-pale);color:var(--green2)">📖 Read & Complete</div>
+        <div class="q-difficulty">Вопрос ${rcIdx+1} / ${RC_QUESTIONS.length}</div>
+      </div>
+      <div class="q-prompt">Выбери слово, которое лучше всего заполняет пропуск:</div>
+      <div class="q-text-passage">${textHtml}</div>
+      <div class="choices">${opts}</div>
+      <div class="feedback" id="rc-fb"></div>
+      <div class="btn-row">
+        <button class="btn-skip" onclick="skipRC()">Пропустить →</button>
+        <button class="btn-next" id="rc-next" style="display:none" onclick="nextRC()">Следующий →</button>
+      </div>
+    </div>`;
+  rcAnswered=false;
+}
+
+function checkRC(idx){
+  if(rcAnswered) return;
+  rcAnswered=true;
+  const q=RC_QUESTIONS[rcIdx % RC_QUESTIONS.length];
+  for(let i=0;i<q.opts.length;i++){
+    const b=document.getElementById(`rc-c${i}`);
+    b.disabled=true;
+    if(i===q.ans) b.classList.add('correct');
+    else if(i===idx) b.classList.add('wrong');
+  }
+  const ok=idx===q.ans;
+  updateScore(ok);
+  const fb=document.getElementById('rc-fb');
+  fb.className='feedback '+(ok?'ok':'err');
+  fb.textContent=ok?'✓ Правильно! '+q.exp:'✗ Неверно. '+q.exp;
+  document.getElementById('rc-next').style.display='inline-block';
+}
+function skipRC(){rcIdx++;renderRC();}
+function nextRC(){rcIdx++;renderRC();}
+
+// REAL WORDS
+function renderRW(){
+  const q=RW_QUESTIONS[rwIdx % RW_QUESTIONS.length];
+  rwSelected.clear();
+  const pills=q.words.map((w,i)=>`<button class="word-pill" id="rw-w${i}" onclick="toggleRW(${i})">${w.w}</button>`).join('');
+  document.getElementById('tab-rw').innerHTML=`
+    <div class="tip-box">💡 <strong>Interactive Reading:</strong> Настоящие слова "звучат" по-английски. Если слово кажется выдуманным — оно выдуманное. Доверяй интуиции!</div>
+    <div class="q-wrap">
+      <div class="q-header">
+        <div class="q-tag" style="background:var(--blue-pale);color:#0a7ab8">🔤 Real Words</div>
+        <div class="q-difficulty">Набор ${rwIdx+1} / ${RW_QUESTIONS.length}</div>
+      </div>
+      <div class="q-prompt">Нажми только на <strong>настоящие английские слова</strong> (пропусти выдуманные):</div>
+      <div class="word-grid">${pills}</div>
+      <div class="feedback" id="rw-fb"></div>
+      <div class="btn-row">
+        <button class="btn-check" onclick="checkRW()">Проверить</button>
+        <button class="btn-next" id="rw-next" style="display:none" onclick="nextRW()">Следующий →</button>
+      </div>
+    </div>`;
+  rwAnswered=false;
+}
+
+function toggleRW(i){
+  if(rwAnswered) return;
+  const b=document.getElementById(`rw-w${i}`);
+  if(rwSelected.has(i)){rwSelected.delete(i);b.classList.remove('real');}
+  else{rwSelected.add(i);b.classList.add('real');}
+}
+
+function checkRW(){
+  if(rwAnswered) return;
+  rwAnswered=true;
+  const q=RW_QUESTIONS[rwIdx % RW_QUESTIONS.length];
+  let ok=0,total=q.words.filter(w=>w.r).length;
+  q.words.forEach((w,i)=>{
+    const b=document.getElementById(`rw-w${i}`);
+    b.disabled=true; b.classList.remove('real');
+    if(w.r){
+      if(rwSelected.has(i)){b.classList.add('correct');ok++;}
+      else{b.style.borderColor='var(--green)';b.style.background='var(--green-pale)';b.style.color='var(--green2)';}
+    } else {
+      if(rwSelected.has(i)) b.classList.add('wrong');
+    }
+  });
+  rwSelected.clear();
+  const isOk=ok===total;
+  updateScore(isOk);
+  const fb=document.getElementById('rw-fb');
+  fb.className='feedback '+(isOk?'ok':'err');
+  fb.textContent=isOk?`✓ Все ${total} настоящих слова найдены!`:`Найдено ${ok} из ${total}. Зелёные — правильные ответы.`;
+  document.getElementById('rw-next').style.display='inline-block';
+}
+function nextRW(){rwIdx++;renderRW();}
+
+// WRITE PHOTO
+function renderWP(){
+  const q=WP_QUESTIONS[wpIdx % WP_QUESTIONS.length];
+  document.getElementById('tab-wp').innerHTML=`
+    <div class="tip-box">💡 <strong>Write About the Photo:</strong> Одно точное, развёрнутое предложение. Используй participle clauses и академическую лексику.</div>
+    <div class="q-wrap">
+      <div class="q-header">
+        <div class="q-tag" style="background:var(--purple-pale);color:#7a00b8">✍️ Write Photo</div>
+        <div class="q-difficulty">Фото ${wpIdx+1} / ${WP_QUESTIONS.length}</div>
+      </div>
+      <div class="q-prompt">Опиши эту фотографию одним полным предложением:</div>
+      <div style="background:linear-gradient(135deg,var(--blue-pale),var(--green-pale));border-radius:var(--r-sm);height:180px;display:flex;align-items:center;justify-content:center;font-size:72px;margin-bottom:12px;border:2px solid var(--gray3)">${q.emoji}</div>
+      <div style="font-size:13px;font-weight:700;color:var(--gray);margin-bottom:16px">📸 ${q.desc}</div>
+      <div style="font-size:13px;font-weight:700;color:var(--green2);background:var(--green-pale);padding:10px 14px;border-radius:var(--r-sm);margin-bottom:12px">💡 ${q.tip}</div>
+      <textarea class="prac-textarea" id="wp-ans" placeholder="A [subject] is [action/state] in [location/context]..." oninput="onWPInput()"></textarea>
+      <div class="char-row"><span id="wp-chars">0 символов</span><span style="color:var(--green2)">Минимум 25 символов</span></div>
+      <div class="feedback" id="wp-fb"></div>
+      <div class="btn-row">
+        <button class="btn-check" id="wp-check" onclick="checkWP()" disabled>Отправить</button>
+        <button class="btn-next" id="wp-next" style="display:none" onclick="nextWP()">Следующая →</button>
+      </div>
+    </div>`;
+  wpAnswered=false;
+}
+
+function onWPInput(){
+  const val=document.getElementById('wp-ans').value;
+  document.getElementById('wp-chars').textContent=val.length+' символов';
+  document.getElementById('wp-check').disabled=val.length<25;
+}
+
+function checkWP(){
+  if(wpAnswered) return;
+  wpAnswered=true;
+  const q=WP_QUESTIONS[wpIdx % WP_QUESTIONS.length];
+  updateScore(true);
+  const fb=document.getElementById('wp-fb');
+  fb.className='feedback ok';
+  fb.innerHTML=`✓ Принято! Сравни с примером на 160:<div class="example-good" style="margin-top:8px"><span class="elabel">Пример ответа на 160:</span><p>${q.example}</p></div>`;
+  document.getElementById('wp-check').disabled=true;
+  document.getElementById('wp-next').style.display='inline-block';
+}
+function nextWP(){wpIdx++;renderWP();}
+
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+function switchTab(id){
+  document.querySelectorAll('.practice-area').forEach(a=>a.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+  if(id==='rc' && !document.getElementById('tab-rc').innerHTML) renderRC();
+  if(id==='rw' && !document.getElementById('tab-rw').innerHTML) renderRW();
+  if(id==='wp' && !document.getElementById('tab-wp').innerHTML) renderWP();
+}
+
+// Init
+renderRC();
+renderRW();
+renderWP();
+</script>
+</body>
+</html>

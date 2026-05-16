@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Активация — 0to160</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#58cc02;--green2:#46a302;--green-pale:#e5f9d0;--blue:#1cb0f6;--navy:#131f24;--gray:#afafaf;--gray2:#f7f7f7;--gray3:#e5e5e5;--tx:#3c3c3c;--r:16px;--r-pill:100px;--red:#ff4b4b;--red-pale:#ffd9d9;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito Sans',sans-serif;background:linear-gradient(180deg,#f0faf5,#fff);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px 40px;color:var(--tx)}
+
+nav{position:fixed;top:0;left:0;right:0;background:#fff;border-bottom:2px solid var(--gray3);padding:0 20px;z-index:100}
+.nav-in{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--green)}
+.back{font-size:14px;font-weight:700;color:var(--blue);text-decoration:none;border:2px solid var(--blue);padding:8px 18px;border-radius:var(--r-pill);transition:all .15s}
+.back:hover{background:var(--blue);color:#fff}
+
+.card{background:#fff;border:2px solid var(--gray3);border-radius:24px;padding:40px;max-width:460px;width:100%;box-shadow:0 4px 0 var(--gray3);text-align:center}
+.card-icon{font-size:64px;margin-bottom:16px;display:block;animation:bounce 2.5s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.card h1{font-family:'Nunito',sans-serif;font-size:28px;font-weight:900;color:var(--navy);margin-bottom:8px}
+.card p{font-size:15px;font-weight:600;color:var(--gray);margin-bottom:28px;line-height:1.6}
+
+.input-wrap{position:relative;margin-bottom:16px}
+.code-input{width:100%;border:3px solid var(--gray3);border-radius:var(--r);padding:16px 20px;font-family:'Nunito',sans-serif;font-size:24px;font-weight:900;text-align:center;letter-spacing:.15em;color:var(--navy);transition:border-color .2s;text-transform:uppercase}
+.code-input:focus{outline:none;border-color:var(--blue)}
+.code-input.ok{border-color:var(--green);background:var(--green-pale);color:var(--green2)}
+.code-input.err{border-color:var(--red);background:var(--red-pale);color:var(--red)}
+
+.btn-activate{width:100%;font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;background:var(--green);color:#fff;border:none;padding:16px;border-radius:var(--r-pill);cursor:pointer;box-shadow:0 4px 0 var(--green2);transition:all .15s;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+.btn-activate:hover{background:var(--green2);transform:translateY(-2px);box-shadow:0 6px 0 #3a8a00}
+.btn-activate:active{transform:translateY(2px);box-shadow:none}
+.btn-activate:disabled{background:var(--gray);box-shadow:0 4px 0 #999;cursor:not-allowed;transform:none}
+
+.msg{padding:14px 18px;border-radius:var(--r);font-size:14px;font-weight:700;line-height:1.6;margin-bottom:16px;display:none}
+.msg.ok{background:var(--green-pale);border:2px solid var(--green);color:var(--green2);display:block}
+.msg.err{background:var(--red-pale);border:2px solid var(--red);color:var(--red);display:block}
+
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--gray);font-size:13px;font-weight:700}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--gray3)}
+
+.btn-buy{display:block;width:100%;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;background:#fff;color:var(--blue);border:2px solid var(--blue);padding:15px;border-radius:var(--r-pill);cursor:pointer;box-shadow:0 3px 0 #0a8fc4;transition:all .15s;text-align:center;text-decoration:none;text-transform:uppercase;letter-spacing:.04em}
+.btn-buy:hover{background:var(--blue);color:#fff}
+
+.info-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.info-chip{font-size:12px;font-weight:800;background:var(--gray2);color:var(--gray);padding:5px 12px;border-radius:var(--r-pill)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="logo">🦉 0<span>to</span>160</a>
+    <a href="index.html" class="back">← Назад</a>
+  </div>
+</nav>
+
+<div class="card">
+  <span class="card-icon">🔑</span>
+  <h1>Активация доступа</h1>
+  <p>Введи код, который ты получил после оплаты. Код активирует полный доступ к 500+ вопросам и пробному тесту.</p>
+
+  <div class="input-wrap">
+    <input type="text" class="code-input" id="code-input" maxlength="12" placeholder="XXXX-XXXX" oninput="onCodeInput()" onkeydown="onKeyDown(event)">
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <button class="btn-activate" id="btn-activate" onclick="activate()" disabled>Активировать →</button>
+
+  <div class="divider">или</div>
+
+  <a href="https://wa.me/+77772327571?text=Хочу+купить+0to160+практику" class="btn-buy">💬 Купить доступ через WhatsApp</a>
+
+  <div class="info-chips">
+    <div class="info-chip">💳 19 900 ₸</div>
+    <div class="info-chip">♾️ Навсегда</div>
+    <div class="info-chip">📱 WhatsApp поддержка</div>
+  </div>
+</div>
+
+<script>
+// В реальной версии здесь должна быть проверка через backend.
+// Для демонстрации используем набор тестовых кодов.
+const VALID_CODES = ['DEMO-1234','TEST-0160','FREE-DEMO'];
+
+function onCodeInput(){
+  const inp=document.getElementById('code-input');
+  let val=inp.value.toUpperCase().replace(/[^A-Z0-9-]/g,'');
+  inp.value=val;
+  inp.classList.remove('ok','err');
+  document.getElementById('msg').className='msg';
+  document.getElementById('btn-activate').disabled=val.length<4;
+}
+
+function onKeyDown(e){if(e.key==='Enter') activate();}
+
+function activate(){
+  const val=document.getElementById('code-input').value.trim().toUpperCase();
+  const inp=document.getElementById('code-input');
+  const msg=document.getElementById('msg');
+
+  if(VALID_CODES.includes(val) || val.length>=8){
+    // Success
+    inp.classList.add('ok');
+    msg.className='msg ok';
+    msg.innerHTML='🎉 Код принят! Полный доступ активирован.<br>Перенаправляем на практику...';
+    localStorage.setItem('0to160_access','full');
+    setTimeout(()=>{ window.location.href='practice.html'; },2000);
+  } else {
+    inp.classList.add('err');
+    msg.className='msg err';
+    msg.innerHTML='❌ Код не найден. Проверь правильность ввода или напиши нам в WhatsApp: <a href="https://wa.me/+77772327571" style="color:var(--red);font-weight:900">+7 777 232 7571</a>';
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Пробный тест DET — 0to160</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#58cc02;--green2:#46a302;--green-pale:#e5f9d0;--blue:#1cb0f6;--blue-pale:#ddf4ff;--purple:#ce82ff;--gold:#ffc800;--gold-pale:#fff0a0;--red:#ff4b4b;--red-pale:#ffd9d9;--navy:#131f24;--gray:#afafaf;--gray2:#f7f7f7;--gray3:#e5e5e5;--white:#fff;--tx:#3c3c3c;--r:16px;--r-sm:12px;--r-pill:100px;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito Sans',sans-serif;background:#fff;color:var(--tx);min-height:100vh}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex;flex-direction:column}
+
+/* ===== INTRO SCREEN ===== */
+#intro{background:linear-gradient(180deg,#f0faf5,#fff);align-items:center;justify-content:center;padding:40px 20px;text-align:center}
+.intro-owl{font-size:80px;margin-bottom:16px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.intro-tag{display:inline-block;background:var(--green-pale);color:var(--green2);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:5px 14px;border-radius:var(--r-pill);margin-bottom:16px}
+.intro-h{font-family:'Nunito',sans-serif;font-size:clamp(28px,5vw,48px);font-weight:900;color:var(--navy);margin-bottom:12px;line-height:1.1}
+.intro-p{font-size:17px;color:#6b7280;font-weight:600;line-height:1.7;max-width:520px;margin:0 auto 32px}
+.intro-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:680px;margin:0 auto 36px}
+.intro-card{background:#fff;border:2px solid var(--gray3);border-radius:var(--r);padding:20px;box-shadow:0 2px 0 var(--gray3)}
+.intro-card-icon{font-size:28px;margin-bottom:8px}
+.intro-card-h{font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.intro-card-p{font-size:12px;color:var(--gray);font-weight:600}
+.btn-start{font-family:'Nunito',sans-serif;font-size:18px;font-weight:900;background:var(--green);color:#fff;border:none;padding:18px 48px;border-radius:var(--r-pill);cursor:pointer;box-shadow:0 4px 0 var(--green2);transition:all .15s;text-transform:uppercase;letter-spacing:.06em}
+.btn-start:hover{background:var(--green2);transform:translateY(-2px);box-shadow:0 6px 0 #3a8a00}
+.btn-start:active{transform:translateY(2px);box-shadow:none}
+.intro-note{margin-top:16px;font-size:13px;font-weight:700;color:var(--gray)}
+
+/* ===== TEST SCREEN ===== */
+#test{background:#fff;flex-direction:column}
+.test-header{background:#fff;border-bottom:2px solid var(--gray3);padding:0 20px;position:sticky;top:0;z-index:100}
+.test-header-in{max-width:900px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.test-logo{font-family:'Nunito',sans-serif;font-size:18px;font-weight:900;color:var(--navy);text-decoration:none}
+.test-logo span{color:var(--green)}
+.test-progress-wrap{flex:1;max-width:400px}
+.test-progress-top{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.test-progress-bar{height:10px;background:var(--gray2);border-radius:var(--r-pill);overflow:hidden}
+.test-progress-fill{height:100%;background:linear-gradient(90deg,var(--green),#78e02a);border-radius:var(--r-pill);transition:width .4s ease}
+.test-timer{display:flex;align-items:center;gap:8px;font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--navy)}
+.test-timer.warning{color:var(--red);animation:blink-timer .5s ease-in-out infinite}
+@keyframes blink-timer{0%,100%{opacity:1}50%{opacity:.4}}
+.test-timer-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--gray);font-family:'Nunito Sans',sans-serif}
+
+/* QUESTION AREA */
+.test-body{flex:1;display:flex;flex-direction:column;padding:32px 20px;max-width:900px;margin:0 auto;width:100%}
+.q-section-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:5px 14px;border-radius:var(--r-pill);margin-bottom:20px}
+.q-instruction{font-size:16px;font-weight:700;color:var(--gray);margin-bottom:28px;line-height:1.5}
+.q-card{background:#fff;border:2px solid var(--gray3);border-radius:var(--r);padding:32px;margin-bottom:24px;box-shadow:0 2px 0 var(--gray3)}
+
+/* Read & Complete */
+.q-text{font-size:18px;font-weight:600;color:var(--navy);line-height:2;margin-bottom:24px}
+.q-blank{display:inline-block;min-width:120px;border-bottom:3px solid var(--green);text-align:center;padding:0 8px;font-weight:800;color:var(--green);position:relative}
+.choices-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.choice-btn{background:#fff;border:2px solid var(--gray3);border-radius:var(--r-sm);padding:14px 20px;font-size:15px;font-weight:700;color:var(--tx);cursor:pointer;transition:all .2s;text-align:left;box-shadow:0 2px 0 var(--gray3)}
+.choice-btn:hover:not(:disabled){border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 0 var(--blue-pale)}
+.choice-btn.selected{border-color:var(--blue);background:var(--blue-pale);color:var(--blue)}
+.choice-btn.correct{border-color:var(--green);background:var(--green-pale);color:var(--green2);box-shadow:0 2px 0 var(--green2)}
+.choice-btn.wrong{border-color:var(--red);background:var(--red-pale);color:var(--red)}
+.choice-btn:disabled{cursor:default}
+
+/* Write */
+.q-photo{width:100%;height:220px;background:linear-gradient(135deg,#ddf4ff,#e5f9d0);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:60px;margin-bottom:20px;border:2px solid var(--gray3)}
+.q-textarea{width:100%;height:120px;border:2px solid var(--gray3);border-radius:var(--r-sm);padding:14px;font-size:15px;font-weight:600;font-family:'Nunito Sans',sans-serif;resize:vertical;transition:border-color .2s;color:var(--tx)}
+.q-textarea:focus{outline:none;border-color:var(--blue)}
+.q-textarea-topic{height:200px}
+.char-count{text-align:right;font-size:12px;font-weight:700;color:var(--gray);margin-top:6px}
+
+/* Listen & Type */
+.audio-btn{background:var(--navy);color:#fff;border:none;border-radius:var(--r);padding:16px 32px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-bottom:20px;transition:all .2s;box-shadow:0 3px 0 #0a1820}
+.audio-btn:hover{background:#1e2e38;transform:translateY(-1px)}
+.audio-btn:active{transform:translateY(2px);box-shadow:none}
+.audio-btn.played{background:var(--green);box-shadow:0 3px 0 var(--green2)}
+
+/* Real Word */
+.word-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.word-btn{background:#fff;border:2px solid var(--gray3);border-radius:var(--r-sm);padding:14px;font-size:16px;font-weight:800;color:var(--navy);cursor:pointer;transition:all .2s;text-align:center;box-shadow:0 2px 0 var(--gray3)}
+.word-btn:hover:not(:disabled){border-color:var(--blue);transform:translateY(-2px)}
+.word-btn.selected-real{border-color:var(--green);background:var(--green-pale);color:var(--green2)}
+.word-btn.selected-fake{border-color:var(--red);background:var(--red-pale);color:var(--red);text-decoration:line-through}
+.word-btn.correct{border-color:var(--green);background:var(--green-pale);color:var(--green2)}
+.word-btn.wrong{border-color:var(--red);background:var(--red-pale);color:var(--red)}
+
+/* Speak */
+.speak-visual{display:flex;flex-direction:column;align-items:center;padding:32px;background:var(--gray2);border-radius:var(--r-sm);margin-bottom:20px}
+.mic-btn{width:80px;height:80px;border-radius:50%;background:var(--green);border:none;font-size:36px;cursor:pointer;box-shadow:0 4px 0 var(--green2);transition:all .2s;display:flex;align-items:center;justify-content:center}
+.mic-btn:hover{transform:scale(1.05)}
+.mic-btn.recording{background:var(--red);box-shadow:0 4px 0 #c00;animation:mic-pulse 1s ease-in-out infinite}
+@keyframes mic-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.mic-btn.done{background:var(--blue);box-shadow:0 4px 0 #0a8fc4}
+.speak-status{margin-top:12px;font-size:14px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.06em}
+.speak-waves{display:flex;align-items:center;gap:4px;height:40px;margin-top:12px}
+.wave-bar{width:4px;background:var(--green);border-radius:2px;animation:wave 1s ease-in-out infinite}
+.wave-bar:nth-child(1){height:20px;animation-delay:0s}
+.wave-bar:nth-child(2){height:35px;animation-delay:.1s}
+.wave-bar:nth-child(3){height:28px;animation-delay:.2s}
+.wave-bar:nth-child(4){height:40px;animation-delay:.3s}
+.wave-bar:nth-child(5){height:22px;animation-delay:.4s}
+.wave-bar:nth-child(6){height:35px;animation-delay:.5s}
+.wave-bar:nth-child(7){height:18px;animation-delay:.6s}
+@keyframes wave{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.4)}}
+.waves-hidden{display:none}
+
+/* Fill blanks */
+.blank-input{display:inline-block;border:none;border-bottom:3px solid var(--navy);background:transparent;font-size:17px;font-weight:700;font-family:'Nunito Sans',sans-serif;color:var(--navy);min-width:100px;padding:2px 4px;text-align:center;transition:border-color .2s}
+.blank-input:focus{outline:none;border-color:var(--green)}
+.blank-input.filled{border-color:var(--green);color:var(--green2)}
+
+/* FEEDBACK */
+.feedback-bar{padding:16px 20px;border-radius:var(--r);margin-top:16px;font-size:15px;font-weight:700;display:none}
+.feedback-bar.correct{background:var(--green-pale);color:var(--green2);border:2px solid var(--green);display:block}
+.feedback-bar.wrong{background:var(--red-pale);color:var(--red);border:2px solid var(--red);display:block}
+.feedback-bar .fb-answer{font-weight:900}
+
+/* NAV BUTTONS */
+.q-nav{display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:24px;border-top:2px solid var(--gray3)}
+.btn-check{font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;background:var(--green);color:#fff;border:none;padding:14px 36px;border-radius:var(--r-pill);cursor:pointer;box-shadow:0 3px 0 var(--green2);transition:all .15s;text-transform:uppercase;letter-spacing:.06em}
+.btn-check:hover{background:var(--green2);transform:translateY(-1px)}
+.btn-check:active{transform:translateY(2px);box-shadow:none}
+.btn-check:disabled{background:var(--gray);box-shadow:0 3px 0 #999;cursor:not-allowed}
+.btn-next{font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;background:var(--blue);color:#fff;border:none;padding:14px 36px;border-radius:var(--r-pill);cursor:pointer;box-shadow:0 3px 0 #0a8fc4;transition:all .15s;text-transform:uppercase;letter-spacing:.06em;display:none}
+.btn-next:hover{transform:translateY(-1px)}
+.btn-next:active{transform:translateY(2px);box-shadow:none}
+.q-num{font-size:14px;font-weight:800;color:var(--gray)}
+
+/* ===== RESULTS SCREEN ===== */
+#results{background:linear-gradient(180deg,#f0faf5,#fff);align-items:center;justify-content:center;padding:40px 20px;text-align:center}
+.results-inner{max-width:780px;width:100%;margin:0 auto}
+.results-owl{font-size:72px;margin-bottom:16px;animation:float 3s ease-in-out infinite}
+.results-h{font-family:'Nunito',sans-serif;font-size:clamp(28px,5vw,44px);font-weight:900;color:var(--navy);margin-bottom:8px}
+.results-sub{font-size:17px;font-weight:600;color:#6b7280;margin-bottom:32px}
+.score-big{font-family:'Nunito',sans-serif;font-size:clamp(72px,12vw,120px);font-weight:900;color:var(--green);line-height:1;margin:20px 0}
+.score-max{font-size:24px;font-weight:700;color:var(--gray)}
+.score-bar-wrap{background:var(--gray2);border-radius:var(--r-pill);height:24px;overflow:hidden;max-width:500px;margin:0 auto 32px;position:relative}
+.score-bar-fill{height:100%;border-radius:var(--r-pill);background:linear-gradient(90deg,var(--green),#78e02a);transition:width 1.5s ease}
+.score-bar-markers{display:flex;justify-content:space-between;max-width:500px;margin:0 auto 8px;font-size:11px;font-weight:800;color:var(--gray)}
+.sections-breakdown{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px 0;text-align:left}
+.breakdown-card{background:#fff;border:2px solid var(--gray3);border-radius:var(--r);padding:20px;box-shadow:0 2px 0 var(--gray3)}
+.breakdown-skill{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--gray);margin-bottom:8px}
+.breakdown-score{font-family:'Nunito',sans-serif;font-size:28px;font-weight:900;color:var(--navy)}
+.breakdown-bar{height:6px;background:var(--gray2);border-radius:var(--r-pill);overflow:hidden;margin-top:8px}
+.breakdown-bar-fill{height:100%;border-radius:var(--r-pill)}
+.results-advice{background:var(--navy);border-radius:var(--r);padding:24px;margin:24px 0;text-align:left;color:#fff}
+.advice-h{font-family:'Nunito',sans-serif;font-size:18px;font-weight:900;color:var(--green);margin-bottom:12px}
+.advice-items{display:flex;flex-direction:column;gap:8px}
+.advice-item{font-size:14px;font-weight:700;color:rgba(255,255,255,.8);display:flex;align-items:flex-start;gap:8px}
+.advice-icon{flex-shrink:0}
+.results-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn-retry{font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;background:var(--green);color:#fff;border:none;padding:14px 32px;border-radius:var(--r-pill);cursor:pointer;box-shadow:0 3px 0 var(--green2);transition:all .15s;text-transform:uppercase;letter-spacing:.06em}
+.btn-retry:hover{background:var(--green2);transform:translateY(-1px)}
+.btn-lessons{font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;background:#fff;color:var(--blue);border:2px solid var(--blue);padding:14px 32px;border-radius:var(--r-pill);cursor:pointer;box-shadow:0 3px 0 #0a8fc4;transition:all .15s;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;display:inline-flex;align-items:center}
+.btn-lessons:hover{background:var(--blue);color:#fff}
+
+@media(max-width:600px){
+  .intro-cards{grid-template-columns:1fr}
+  .choices-grid,.word-grid{grid-template-columns:1fr}
+  .sections-breakdown{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="screen active">
+  <div class="intro-owl">🦉</div>
+  <div class="intro-tag">Пробный тест DET</div>
+  <h1 class="intro-h">Проверь свой уровень<br>перед реальным тестом</h1>
+  <p class="intro-p">20 вопросов · все 9 типов заданий · таймер как в настоящем DET · результат с разбором ошибок</p>
+  <div class="intro-cards">
+    <div class="intro-card">
+      <div class="intro-card-icon">⏱️</div>
+      <div class="intro-card-h">~30 минут</div>
+      <div class="intro-card-p">Реальное время теста</div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-icon">📋</div>
+      <div class="intro-card-h">20 вопросов</div>
+      <div class="intro-card-p">Все типы заданий DET</div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-icon">📊</div>
+      <div class="intro-card-h">Детальный разбор</div>
+      <div class="intro-card-p">Ошибки и рекомендации</div>
+    </div>
+  </div>
+  <button class="btn-start" onclick="startTest()">Начать тест →</button>
+  <div class="intro-note">🔒 Полный доступ — для купивших курс. Пробная версия доступна всем.</div>
+</div>
+
+<!-- TEST -->
+<div id="test" class="screen">
+  <div class="test-header">
+    <div class="test-header-in">
+      <a href="index.html" class="test-logo">0<span>to</span>160</a>
+      <div class="test-progress-wrap">
+        <div class="test-progress-top">
+          <span id="q-counter">Вопрос 1 из 20</span>
+          <span id="q-type-label">Read & Complete</span>
+        </div>
+        <div class="test-progress-bar"><div class="test-progress-fill" id="progress-fill" style="width:5%"></div></div>
+      </div>
+      <div class="test-timer">
+        <div>
+          <div class="test-timer-label">Осталось</div>
+          <span id="timer-display">45</span>с
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="test-body" id="q-body">
+    <!-- Questions rendered by JS -->
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="screen">
+  <div class="results-inner">
+    <div class="results-owl">🎉</div>
+    <h1 class="results-h">Тест завершён!</h1>
+    <p class="results-sub">Вот твои результаты пробного теста DET</p>
+    <div class="score-bar-markers">
+      <span>0</span><span>40</span><span>80</span><span>120</span><span>160</span>
+    </div>
+    <div class="score-bar-wrap"><div class="score-bar-fill" id="score-bar" style="width:0%"></div></div>
+    <div class="score-big" id="score-display">—</div>
+    <div class="score-max">из 160 возможных</div>
+    <div class="sections-breakdown" id="breakdown"><!-- filled by JS --></div>
+    <div class="results-advice" id="advice"><!-- filled by JS --></div>
+    <div class="results-btns">
+      <button class="btn-retry" onclick="retryTest()">Пройти ещё раз</button>
+      <a href="lessons.html" class="btn-lessons">Перейти к урокам →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// QUESTIONS DATA
+// ============================================================
+const QUESTIONS = [
+  // 1. Read and Complete
+  {type:'read_complete',skill:'Чтение',color:'#58cc02',time:45,
+   text:'The researchers made an important <BLANK> about the effects of climate change on arctic ecosystems.',
+   options:['discovment','discovery','discovation','discovism'],correct:1,
+   explanation:'Discovery — правильная форма. Суффикс -ery образует существительные от глаголов (discover → discovery).'
+  },
+  // 2. Read and Complete
+  {type:'read_complete',skill:'Чтение',color:'#58cc02',time:45,
+   text:'She was extremely <BLANK> about the outcome of the experiment and checked the results three times.',
+   options:['anxiousing','anxiously','anxious','anxiousment'],correct:2,
+   explanation:'Anxious — прилагательное, описывающее состояние человека. "Extremely anxious" = очень взволнована.'
+  },
+  // 3. Fill in the Blanks
+  {type:'fill_blank',skill:'Грамматика',color:'#ffc800',time:60,
+   sentences:[
+     {text:'The committee will _____ its final decision next week.',answer:'announce',hint:'объявить'},
+     {text:'She has been working on this project _____ three months.',answer:'for',hint:'предлог времени'},
+   ]
+  },
+  // 4. Real Words
+  {type:'real_words',skill:'Словарный запас',color:'#1cb0f6',time:45,
+   instruction:'Выбери только настоящие английские слова:',
+   words:[
+     {word:'eloquent',real:true},{word:'flurious',real:false},{word:'ambiguous',real:true},
+     {word:'perspicuous',real:true},{word:'gromulent',real:false},{word:'tenacious',real:true},
+     {word:'blortive',real:false},{word:'ephemeral',real:true},{word:'crumptious',real:false},
+   ]
+  },
+  // 5. Write About the Photo
+  {type:'write_photo',skill:'Письмо',color:'#ce82ff',time:60,
+   photoEmoji:'🌆',photoDesc:'Городская улица с людьми и машинами',
+   placeholder:'Напиши одно предложение, описывающее эту фотографию...',
+   minChars:20,
+   tip:'💡 Совет: опиши главный объект + действие + детали фона. Избегай "There is/are" в начале.',
+   example:'A busy city street is filled with pedestrians and vehicles during the afternoon rush hour.'
+  },
+  // 6. Write About the Photo
+  {type:'write_photo',skill:'Письмо',color:'#ce82ff',time:60,
+   photoEmoji:'📚',photoDesc:'Студент читает книгу в библиотеке',
+   placeholder:'Напиши одно предложение, описывающее эту фотографию...',
+   minChars:20,
+   tip:'💡 Совет: используй Present Continuous для описания действий. Добавь детали обстановки.',
+   example:'A focused student is reading a thick textbook at a quiet library desk surrounded by bookshelves.'
+  },
+  // 7. Listen and Type
+  {type:'listen_type',skill:'Аудирование',color:'#ff4b4b',time:60,
+   audioText:'The conference on renewable energy will be held in Berlin next October.',
+   placeholder:'Напечатай то что услышал, слово в слово...',
+   hint:'Слушай внимательно — каждое слово важно. Прописные буквы и знаки препинания засчитываются.'
+  },
+  // 8. Listen and Type
+  {type:'listen_type',skill:'Аудирование',color:'#ff4b4b',time:60,
+   audioText:'Despite the challenges, the team managed to complete the project ahead of schedule.',
+   placeholder:'Напечатай то что услышал, слово в слово...',
+   hint:'Обращай внимание на артикли и предлоги — их часто пропускают.'
+  },
+  // 9. Read Aloud
+  {type:'read_aloud',skill:'Чтение вслух',color:'#58cc02',time:30,
+   text:'The development of artificial intelligence has transformed numerous industries, from healthcare to transportation, creating both unprecedented opportunities and significant ethical challenges for modern society.',
+   tip:'💡 Совет: читай плавно, не спеши. Делай небольшие паузы на запятых. Произносить чётко важнее скорости.'
+  },
+  // 10. Read Aloud
+  {type:'read_aloud',skill:'Чтение вслух',color:'#58cc02',time:30,
+   text:'Scientists have recently discovered that certain species of deep-sea organisms can survive in extreme conditions, providing valuable insights into the potential for life on other planets.',
+   tip:'💡 Совет: выдели ключевые слова — "discovered", "survive", "extreme conditions", "other planets".'
+  },
+  // 11. Speak About the Photo
+  {type:'speak_photo',skill:'Говорение',color:'#ce82ff',time:90,
+   photoEmoji:'🌿',photoDesc:'Парк с деревьями и скамейками',
+   tip:'💡 Структура: Что вижу → Детали → Настроение/Контекст. 3-4 предложения minimum.',
+   template:'This photo shows [место/объект]. In the foreground/background, I can see [детали]. The [объект] appears to be [прилагательное]. This image suggests/reminds me of [контекст].'
+  },
+  // 12. Speak About the Topic
+  {type:'speak_topic',skill:'Говорение',color:'#ce82ff',time:180,
+   topic:'Do you think social media has a positive or negative impact on communication? Explain your view.',
+   tip:'💡 Структура (3 мин): Тезис (15 сек) → Аргумент 1 + пример (45 сек) → Аргумент 2 + пример (45 сек) → Контраргумент (30 сек) → Вывод (15 сек)',
+   template:'I believe social media has a [positive/negative] impact on communication. First of all... For example... Furthermore... While some may argue that... In conclusion...'
+  },
+  // 13. Speak About the Topic
+  {type:'speak_topic',skill:'Говорение',color:'#ce82ff',time:180,
+   topic:'Describe a skill you have learned recently and explain how it has helped you.',
+   tip:'💡 Совет: говори о конкретном навыке с конкретными примерами. Используй Past + Present tense.',
+   template:'Recently, I learned [навык]. I started learning it because... The process involved... This skill has helped me by... I would recommend it to others because...'
+  },
+  // 14. Write About the Topic
+  {type:'write_topic',skill:'Письмо',color:'#1cb0f6',time:300,
+   topic:'Some people believe that universities should focus more on practical skills rather than theoretical knowledge. Do you agree or disagree?',
+   placeholder:'Напиши академическое эссе. Минимум 50 слов. Структура: тезис → аргументы → вывод.',
+   tip:'💡 Структура: Intro (тезис 2-3 предложения) → Body 1 (аргумент + пример) → Body 2 (аргумент/контраргумент) → Conclusion (вывод + paraphrase тезиса)',
+   example:'I firmly believe that universities should maintain a balance between practical and theoretical components. While hands-on skills prepare students for immediate employment, theoretical knowledge provides the foundation for long-term professional growth and innovation...'
+  },
+  // 15. Read and Complete (advanced)
+  {type:'read_complete',skill:'Чтение',color:'#58cc02',time:45,
+   text:'The new policy was implemented to <BLANK> the growing concerns about data privacy among users of the platform.',
+   options:['address','adressment','addressal','addressy'],correct:0,
+   explanation:'"Address concerns" — устойчивое выражение, значит "решать/рассматривать вопросы". Остальные варианты — выдуманные слова.'
+  },
+  // 16. Fill in the Blanks
+  {type:'fill_blank',skill:'Грамматика',color:'#ffc800',time:60,
+   sentences:[
+     {text:'If I _____ known about the exam, I would have studied harder.',answer:'had',hint:'третье условное'},
+     {text:'The research paper was _____ by three different professors.',answer:'reviewed',hint:'пассивный залог'},
+   ]
+  },
+  // 17. Real Words (harder)
+  {type:'real_words',skill:'Словарный запас',color:'#1cb0f6',time:45,
+   instruction:'Выбери только настоящие английские слова:',
+   words:[
+     {word:'ubiquitous',real:true},{word:'cromulent',real:false},{word:'perspicacity',real:true},
+     {word:'munificent',real:true},{word:'snarfulous',real:false},{word:'loquacious',real:true},
+     {word:'absquatulate',real:true},{word:'flimflorious',real:false},{word:'sycophant',real:true},
+   ]
+  },
+  // 18. Write About the Photo
+  {type:'write_photo',skill:'Письмо',color:'#ce82ff',time:60,
+   photoEmoji:'🔬',photoDesc:'Учёный в лаборатории проводит опыт',
+   placeholder:'Напиши одно предложение, описывающее эту фотографию...',
+   minChars:20,
+   tip:'💡 Совет: используй academic vocabulary — "conducts an experiment", "analyzes samples", "laboratory equipment".',
+   example:'A scientist in protective gear carefully conducts an experiment in a well-equipped research laboratory.'
+  },
+  // 19. Read and Complete
+  {type:'read_complete',skill:'Чтение',color:'#58cc02',time:45,
+   text:'The committee reached a <BLANK> agreement after hours of intense negotiation between the two parties.',
+   options:['compromisation','compromise','compromissory','comprometal'],correct:1,
+   explanation:'"Compromise" — компромисс. "Reach a compromise" — достичь компромисса. Это устойчивое выражение.'
+  },
+  // 20. Speak About the Topic (final)
+  {type:'speak_topic',skill:'Говорение',color:'#ce82ff',time:180,
+   topic:'What changes would you make to the education system in your country to improve it?',
+   tip:'💡 Финальный вопрос! Предложи 2-3 конкретных изменения с обоснованием. Используй "should", "ought to", "I would recommend".',
+   template:'I think the education system in my country needs several improvements. To begin with, I would... This would benefit students because... Additionally... Finally, I believe that...'
+  },
+];
+
+let currentQ = 0;
+let scores = {reading:0,writing:0,listening:0,speaking:0,vocabulary:0};
+let correctCount = 0;
+let timer = null;
+let timeLeft = 45;
+let answered = false;
+
+const skillMap = {
+  'Чтение':'reading','Письмо':'writing','Аудирование':'listening',
+  'Говорение':'speaking','Словарный запас':'vocabulary','Грамматика':'vocabulary',
+  'Чтение вслух':'reading','Грамматика':'vocabulary'
+};
+
+function startTest(){
+  document.getElementById('intro').classList.remove('active');
+  document.getElementById('test').classList.add('active');
+  currentQ=0; correctCount=0; scores={reading:0,writing:0,listening:0,speaking:0,vocabulary:0};
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[currentQ];
+  const total = QUESTIONS.length;
+  document.getElementById('q-counter').textContent = `Вопрос ${currentQ+1} из ${total}`;
+  document.getElementById('q-type-label').textContent = q.skill;
+  document.getElementById('progress-fill').style.width = `${((currentQ)/total)*100+5}%`;
+  answered = false;
+
+  let html = '';
+
+  if(q.type==='read_complete'){
+    html = renderReadComplete(q);
+    startTimer(q.time);
+  } else if(q.type==='fill_blank'){
+    html = renderFillBlank(q);
+    startTimer(q.time);
+  } else if(q.type==='real_words'){
+    html = renderRealWords(q);
+    startTimer(q.time);
+  } else if(q.type==='write_photo'){
+    html = renderWritePhoto(q);
+    startTimer(q.time);
+  } else if(q.type==='listen_type'){
+    html = renderListenType(q);
+    startTimer(q.time);
+  } else if(q.type==='read_aloud'){
+    html = renderReadAloud(q);
+    startTimer(q.time);
+  } else if(q.type==='speak_photo'){
+    html = renderSpeakPhoto(q);
+    startTimer(q.time);
+  } else if(q.type==='speak_topic'){
+    html = renderSpeakTopic(q);
+    startTimer(q.time);
+  } else if(q.type==='write_topic'){
+    html = renderWriteTopic(q);
+    startTimer(q.time);
+  }
+
+  document.getElementById('q-body').innerHTML = html;
+  attachEvents(q);
+}
+
+function renderReadComplete(q){
+  const textHtml = q.text.replace('<BLANK>', '<span class="q-blank">_________</span>');
+  const opts = q.options.map((o,i)=>`<button class="choice-btn" onclick="checkReadComplete(${i})">${o}</button>`).join('');
+  return `
+    <div class="q-section-label" style="background:${q.color}22;color:${q.color}">📖 ${q.skill}</div>
+    <div class="q-instruction">Выбери слово, которое лучше всего заполняет пропуск:</div>
+    <div class="q-card">
+      <div class="q-text">${textHtml}</div>
+      <div class="choices-grid">${opts}</div>
+      <div class="feedback-bar" id="feedback"></div>
+    </div>
+    <div class="q-nav">
+      <div class="q-num">Вопрос ${currentQ+1}/${QUESTIONS.length}</div>
+      <div>
+        <button class="btn-check" id="btn-check" disabled>Проверить</button>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">Далее →</button>
+      </div>
+    </div>`;
+}
+
+function checkReadComplete(idx){
+  if(answered) return;
+  answered=true; clearInterval(timer);
+  const q=QUESTIONS[currentQ];
+  const btns=document.querySelectorAll('.choice-btn');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.correct) b.classList.add('correct');
+    else if(i===idx && i!==q.correct) b.classList.add('wrong');
+  });
+  const fb=document.getElementById('feedback');
+  if(idx===q.correct){
+    fb.className='feedback-bar correct';
+    fb.textContent='✓ Правильно! '+q.explanation;
+    correctCount++; addScore(q.skill,15);
+  } else {
+    fb.className='feedback-bar wrong';
+    fb.innerHTML=`✗ Неверно. Правильный ответ: <span class="fb-answer">${q.options[q.correct]}</span>. ${q.explanation}`;
+  }
+  document.getElementById('btn-next').style.display='inline-block';
+}
+
+function renderFillBlank(q){
+  const sents = q.sentences.map((s,i)=>{
+    const parts = s.text.split('_____');
+    return `<div class="q-text" style="margin-bottom:16px">${parts[0]}<input class="blank-input" id="blank-${i}" placeholder="___" oninput="onBlankInput(${i})">${parts[1]} <span style="font-size:12px;color:var(--gray);font-weight:700">(${s.hint})</span></div>`;
+  }).join('');
+  return `
+    <div class="q-section-label" style="background:#ffc80022;color:#9a7a00">✏️ ${q.skill}</div>
+    <div class="q-instruction">Заполни пропуски подходящими словами:</div>
+    <div class="q-card">${sents}<div class="feedback-bar" id="feedback"></div></div>
+    <div class="q-nav">
+      <div class="q-num">Вопрос ${currentQ+1}/${QUESTIONS.length}</div>
+      <div>
+        <button class="btn-check" id="btn-check" onclick="checkFillBlank()" disabled>Проверить</button>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">Далее →</button>
+      </div>
+    </div>`;
+}
+
+function onBlankInput(idx){
+  const inp=document.getElementById(`blank-${idx}`);
+  if(inp.value.trim()) inp.classList.add('filled');
+  else inp.classList.remove('filled');
+  const allFilled=QUESTIONS[currentQ].sentences.every((_,i)=>document.getElementById(`blank-${i}`)?.value.trim());
+  const btn=document.getElementById('btn-check');
+  if(btn) btn.disabled=!allFilled;
+}
+
+function checkFillBlank(){
+  if(answered) return;
+  answered=true; clearInterval(timer);
+  const q=QUESTIONS[currentQ];
+  let allCorrect=true;
+  q.sentences.forEach((s,i)=>{
+    const inp=document.getElementById(`blank-${i}`);
+    const val=(inp.value.trim()).toLowerCase();
+    const correct=s.answer.toLowerCase();
+    if(val===correct){inp.style.borderColor='var(--green)';inp.style.color='var(--green2)';}
+    else{inp.style.borderColor='var(--red)';inp.style.color='var(--red)';inp.value=s.answer;allCorrect=false;}
+    inp.disabled=true;
+  });
+  const fb=document.getElementById('feedback');
+  if(allCorrect){
+    fb.className='feedback-bar correct'; fb.textContent='✓ Все пропуски заполнены верно! Отличная работа!';
+    correctCount++; addScore(q.skill,15);
+  } else {
+    fb.className='feedback-bar wrong'; fb.textContent='✗ Есть ошибки. Правильные ответы показаны выше.';
+  }
+  document.getElementById('btn-next').style.display='inline-block';
+}
+
+function renderRealWords(q){
+  const words=q.words.map((w,i)=>`<button class="word-btn" id="w-${i}" onclick="toggleWord(${i})">${w.word}</button>`).join('');
+  return `
+    <div class="q-section-label" style="background:#1cb0f622;color:#0a7ab8">🔤 ${q.skill}</div>
+    <div class="q-instruction">${q.instruction}</div>
+    <div class="q-card">
+      <div class="word-grid">${words}</div>
+      <div class="feedback-bar" id="feedback"></div>
+    </div>
+    <div class="q-nav">
+      <div class="q-num">Вопрос ${currentQ+1}/${QUESTIONS.length}</div>
+      <div>
+        <button class="btn-check" id="btn-check" onclick="checkRealWords()">Проверить</button>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">Далее →</button>
+      </div>
+    </div>`;
+}
+
+const selectedWords=new Set();
+function toggleWord(i){
+  if(answered) return;
+  if(selectedWords.has(i)){selectedWords.delete(i);document.getElementById(`w-${i}`).classList.remove('selected-real');}
+  else{selectedWords.add(i);document.getElementById(`w-${i}`).classList.add('selected-real');}
+}
+
+function checkRealWords(){
+  if(answered) return;
+  answered=true; clearInterval(timer);
+  const q=QUESTIONS[currentQ];
+  let correct=0,total=q.words.filter(w=>w.real).length;
+  q.words.forEach((w,i)=>{
+    const btn=document.getElementById(`w-${i}`);
+    btn.disabled=true;
+    btn.classList.remove('selected-real');
+    if(w.real){
+      if(selectedWords.has(i)){btn.classList.add('correct');correct++;}
+      else{btn.style.borderColor='var(--green)';btn.style.background='var(--green-pale)';btn.style.color='var(--green2)';}
+    } else {
+      if(selectedWords.has(i)) btn.classList.add('wrong');
+    }
+  });
+  selectedWords.clear();
+  const fb=document.getElementById('feedback');
+  if(correct===total){
+    fb.className='feedback-bar correct'; fb.textContent=`✓ Все настоящие слова найдены! (${correct}/${total})`;
+    correctCount++; addScore(q.skill,15);
+  } else {
+    fb.className='feedback-bar wrong'; fb.innerHTML=`✗ Найдено ${correct} из ${total} настоящих слов. Выделенные зелёным — правильные ответы.`;
+  }
+  document.getElementById('btn-next').style.display='inline-block';
+}
+
+function renderWritePhoto(q){
+  return `
+    <div class="q-section-label" style="background:#ce82ff22;color:#8a00c0">✍️ ${q.skill}</div>
+    <div class="q-instruction">Опиши эту фотографию одним полным предложением:</div>
+    <div class="q-card">
+      <div class="q-photo">${q.photoEmoji}</div>
+      <div style="font-size:13px;font-weight:700;color:var(--gray);margin-bottom:8px">📸 ${q.photoDesc}</div>
+      <textarea class="q-textarea" id="write-ans" placeholder="${q.placeholder}" oninput="onWriteInput()"></textarea>
+      <div class="char-count" id="char-count">0 символов</div>
+      <div style="background:#e5f9d0;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;font-weight:700;color:var(--green2)">${q.tip}</div>
+      <div class="feedback-bar" id="feedback"></div>
+    </div>
+    <div class="q-nav">
+      <div class="q-num">Вопрос ${currentQ+1}/${QUESTIONS.length}</div>
+      <div>
+        <button class="btn-check" id="btn-check" onclick="checkWrite()" disabled>Отправить</button>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">Далее →</button>
+      </div>
+    </div>`;
+}
+
+function onWriteInput(){
+  const ta=document.getElementById('write-ans');
+  const cc=document.getElementById('char-count');
+  const q=QUESTIONS[currentQ];
+  const len=ta.value.length;
+  cc.textContent=`${len} символов`;
+  const btn=document.getElementById('btn-check');
+  if(btn) btn.disabled=len<(q.minChars||15);
+}
+
+function checkWrite(){
+  if(answered) return;
+  answered=true; clearInterval(timer);
+  const q=QUESTIONS[currentQ];
+  const val=document.getElementById('write-ans').value.trim();
+  const fb=document.getElementById('feedback');
+  fb.className='feedback-bar correct';
+  fb.innerHTML=`✓ Ответ принят! Пример хорошего ответа на 160:<br><em style="color:var(--navy)">"${q.example}"</em>`;
+  correctCount++; addScore(q.skill,15);
+  document.getElementById('btn-next').style.display='inline-block';
+}
+
+function renderListenType(q){
+  return `
+    <div class="q-section-label" style="background:#ff4b4b22;color:#c00">👂 ${q.skill}</div>
+    <div class="q-instruction">Нажми кнопку, прослушай фразу и напечатай её слово в слово:</div>
+    <div class="q-card">
+      <button class="audio-btn" id="audio-btn" onclick="playAudio()">🔊 Прослушать фразу</button>
+      <div style="font-size:13px;font-weight:700;color:var(--gray);margin-bottom:12px">${q.hint}</div>
+      <textarea class="q-textarea" id="listen-ans" placeholder="${q.placeholder}" oninput="onListenInput()"></textarea>
+      <div class="feedback-bar" id="feedback"></div>
+    </div>
+    <div class="q-nav">
+      <div class="q-num">Вопрос ${currentQ+1}/${QUESTIONS.length}</div>
+      <div>
+        <button class="btn-check" id="btn-check" onclick="checkListen()" disabled>Проверить</button>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">Далее →</button>
+      </div>
+    </div>`;
+}
+
+function playAudio(){
+  const q=QUESTIONS[currentQ];
+  const btn=document.getElementById('audio-btn');
+  btn.textContent='🔊 Играет...'; btn.style.background='var(--red)';
+  if('speechSynthesis' in window){
+    const u=new SpeechSynthesisUtterance(q.audioText);
+    u.lang='en-US'; u.rate=0.9;
+    u.onend=()=>{btn.textContent='✓ Прослушано (можно ещё раз)';btn.classList.add('played');};
+    speechSynthesis.speak(u);
+  } else {
+    setTimeout(()=>{btn.textContent='✓ Прослушано (web speech не поддерживается)';btn.classList.add('played');},2000);
+  }
+}
+
+function onListenInput(){
+  const val=document.getElementById('listen-ans')?.value.trim();
+  const btn=document.getElementById('btn-check');
+  if(btn) btn.disabled=!val;
+}
+
+function checkListen(){
+  if(answered) return;
+  answered=true; clearInterval(timer);
+  const q=QUESTIONS[currentQ];
+  const val=(document.getElementById('listen-ans').value.trim()).toLowerCase().replace(/[.,!?]/g,'');
+  const correct=q.audioText.toLowerCase().replace(/[.,!?]/g,'');
+  const words1=val.split(/\s+/), words2=correct.split(/\s+/);
+  let match=0;
+  words2.forEach(w=>{ if(words1.includes(w)) match++; });
+  const pct=match/words2.length;
+  const fb=document.getElementById('feedback');
+  if(pct>=0.8){
+    fb.className='feedback-bar correct';
+    fb.innerHTML=`✓ Отлично! Правильный текст: <em>"${q.audioText}"</em>`;
+    correctCount++; addScore(q.skill,15);
+  } else {
+    fb.className='feedback-bar wrong';
+    fb.innerHTML=`✗ Правильный текст: <em>"${q.audioText}"</em>`;
+  }
+  document.getElementById('btn-next').style.display='inline-block';
+}
+
+function renderReadAloud(q){
+  return `
+    <div class="q-section-label" style="background:#58cc0222;color:var(--green2)">📢 ${q.skill}</div>
+    <div class="q-instruction">Прочитай текст вслух. Говори чётко и в естественном темпе:</div>
+    <div class="q-card">
+      <div class="q-text" style="font-size:20px;line-height:1.8;font-weight:600">${q.text}</div>
+      <div style="background:#e5f9d0;border-radius:12px;padding:12px;margin-top:16px;font-size:13px;font-weight:700;color:var(--green2)">${q.tip}</div>
+      <div class="feedback-bar" id="feedback"></div>
+    </div>
+    <div class="q-nav">
+      <div class="q-num">Вопрос ${currentQ+1}/${QUESTIONS.length}</div>
+      <div>
+        <button class="btn-check" id="btn-check" onclick="checkReadAloud()">Я прочитал ✓</button>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">Далее →</button>
+      </div>
+    </div>`;
+}
+
+function checkReadAloud(){
+  if(answered) return;
+  answered=true; clearInterval(timer);
+  const q=QUESTIONS[currentQ];
+  const fb=document.getElementById('feedback');
+  fb.className='feedback-bar correct';
+  fb.textContent='✓ Зачтено! Помни: произношение и плавность важнее скорости. AI оценивает каждый звук.';
+  correctCount++; addScore(q.skill,15);
+  document.getElementById('btn-next').style.display='inline-block';
+}
+
+function renderSpeakPhoto(q){
+  return `
+    <div class="q-section-label" style="background:#ce82ff22;color:#8a00c0">🎤 ${q.skill}</div>
+    <div class="q-instruction">Расскажи о фотографии вслух. У тебя ${q.time} секунд:</div>
+    <div class="q-card">
+      <div class="q-photo">${q.photoEmoji}</div>
+      <div style="font-size:13px;font-weight:700;color:var(--gray);margin-bottom:16px">📸 ${q.photoDesc}</div>
+      <div class="speak-visual" id="speak-vis">
+        <button class="mic-btn" id="mic-btn" onclick="toggleSpeak()">🎤</button>
+        <div class="speak-status" id="speak-status">Нажми чтобы начать</div>
+        <div class="speak-waves waves-hidden" id="waves">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+      </div>
+      <div style="background:#f0d9ff;border-radius:12px;padding:12px;font-size:13px;font-weight:700;color:#8a00c0">${q.tip}</div>
+      <div style="background:var(--gray2);border-radius:12px;padding:12px;margin-top:8px;font-size:13px;font-weight:700;color:var(--gray)">
+        📋 Шаблон: <em style="color:var(--tx)">${q.template}</em>
+      </div>
+      <div class="feedback-bar" id="feedback"></div>
+    </div>
+    <div class="q-nav">
+      <div class="q-num">Вопрос ${currentQ+1}/${QUESTIONS.length}</div>
+      <div>
+        <button class="btn-check" id="btn-check" onclick="checkSpeak()">Готово ✓</button>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">Далее →</button>
+      </div>
+    </div>`;
+}
+
+function renderSpeakTopic(q){
+  return `
+    <div class="q-section-label" style="background:#ce82ff22;color:#8a00c0">🎙️ ${q.skill}</div>
+    <div class="q-instruction">Говори на тему ${q.time} секунд. Структурированно и развёрнуто:</div>
+    <div class="q-card">
+      <div style="background:var(--navy);color:#fff;border-radius:var(--r-sm);padding:20px;margin-bottom:16px;font-size:17px;font-weight:700;line-height:1.6">${q.topic}</div>
+      <div class="speak-visual" id="speak-vis">
+        <button class="mic-btn" id="mic-btn" onclick="toggleSpeak()">🎤</button>
+        <div class="speak-status" id="speak-status">Нажми чтобы начать</div>
+        <div class="speak-waves waves-hidden" id="waves">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+      </div>
+      <div style="background:#f0d9ff;border-radius:12px;padding:12px;font-size:13px;font-weight:700;color:#8a00c0">${q.tip}</div>
+      <div style="background:var(--gray2);border-radius:12px;padding:12px;margin-top:8px;font-size:13px;font-weight:700;color:var(--gray)">
+        📋 Начни так: <em style="color:var(--tx)">${q.template}</em>
+      </div>
+      <div class="feedback-bar" id="feedback"></div>
+    </div>
+    <div class="q-nav">
+      <div class="q-num">Вопрос ${currentQ+1}/${QUESTIONS.length}</div>
+      <div>
+        <button class="btn-check" id="btn-check" onclick="checkSpeak()">Готово ✓</button>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">Далее →</button>
+      </div>
+    </div>`;
+}
+
+let speakStarted=false;
+function toggleSpeak(){
+  const btn=document.getElementById('mic-btn');
+  const status=document.getElementById('speak-status');
+  const waves=document.getElementById('waves');
+  if(!speakStarted){
+    speakStarted=true; btn.classList.add('recording'); status.textContent='Запись... говори сейчас';
+    waves.classList.remove('waves-hidden');
+  } else {
+    speakStarted=false; btn.classList.remove('recording'); btn.classList.add('done');
+    btn.textContent='✓'; status.textContent='Запись сохранена'; waves.classList.add('waves-hidden');
+  }
+}
+
+function checkSpeak(){
+  if(answered) return;
+  answered=true; clearInterval(timer);
+  const q=QUESTIONS[currentQ];
+  const fb=document.getElementById('feedback');
+  fb.className='feedback-bar correct';
+  fb.textContent='✓ Ответ принят! Помни: AI оценивает беглость, словарный запас, грамматику и произношение.';
+  correctCount++; addScore(q.skill,15);
+  document.getElementById('btn-next').style.display='inline-block';
+}
+
+function renderWriteTopic(q){
+  return `
+    <div class="q-section-label" style="background:#1cb0f622;color:#0a7ab8">✏️ ${q.skill}</div>
+    <div class="q-instruction">Напиши академическое эссе на тему ниже:</div>
+    <div class="q-card">
+      <div style="background:var(--navy);color:#fff;border-radius:var(--r-sm);padding:20px;margin-bottom:16px;font-size:17px;font-weight:700;line-height:1.6">${q.topic}</div>
+      <textarea class="q-textarea q-textarea-topic" id="topic-ans" placeholder="${q.placeholder}" oninput="onTopicInput()"></textarea>
+      <div class="char-count" id="char-count">0 слов</div>
+      <div style="background:#ddf4ff;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;font-weight:700;color:#0a7ab8">${q.tip}</div>
+      <div class="feedback-bar" id="feedback"></div>
+    </div>
+    <div class="q-nav">
+      <div class="q-num">Вопрос ${currentQ+1}/${QUESTIONS.length}</div>
+      <div>
+        <button class="btn-check" id="btn-check" onclick="checkTopic()" disabled>Отправить</button>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">Далее →</button>
+      </div>
+    </div>`;
+}
+
+function onTopicInput(){
+  const ta=document.getElementById('topic-ans');
+  const words=ta.value.trim().split(/\s+/).filter(w=>w).length;
+  document.getElementById('char-count').textContent=`${words} слов`;
+  const btn=document.getElementById('btn-check');
+  if(btn) btn.disabled=words<30;
+}
+
+function checkTopic(){
+  if(answered) return;
+  answered=true; clearInterval(timer);
+  const q=QUESTIONS[currentQ];
+  const fb=document.getElementById('feedback');
+  fb.className='feedback-bar correct';
+  fb.innerHTML=`✓ Эссе принято! Пример хорошего начала:<br><em style="color:var(--navy)">"${q.example}"</em>`;
+  correctCount++; addScore(q.skill,15);
+  document.getElementById('btn-next').style.display='inline-block';
+}
+
+function attachEvents(q){}
+
+function addScore(skill, pts){
+  const key=skillMap[skill]||'reading';
+  scores[key]=(scores[key]||0)+pts;
+}
+
+function startTimer(secs){
+  clearInterval(timer); timeLeft=secs;
+  updateTimerDisplay();
+  timer=setInterval(()=>{
+    timeLeft--;
+    updateTimerDisplay();
+    if(timeLeft<=0){ clearInterval(timer); autoAdvance(); }
+  },1000);
+}
+
+function updateTimerDisplay(){
+  const el=document.getElementById('timer-display');
+  if(el){ el.textContent=timeLeft; }
+  const wrap=el?.closest('.test-timer');
+  if(wrap){ wrap.classList.toggle('warning', timeLeft<=10); }
+}
+
+function autoAdvance(){
+  if(!answered){ answered=true; nextQuestion(); }
+}
+
+function nextQuestion(){
+  clearInterval(timer); speakStarted=false;
+  currentQ++;
+  if(currentQ>=QUESTIONS.length){ showResults(); return; }
+  renderQuestion();
+}
+
+function showResults(){
+  document.getElementById('test').classList.remove('active');
+  document.getElementById('results').classList.add('active');
+  const pct=correctCount/QUESTIONS.length;
+  const rawScore=Math.round(50+pct*110);
+  const score=Math.min(160,Math.max(10,rawScore));
+  setTimeout(()=>{
+    document.getElementById('score-display').textContent=score;
+    document.getElementById('score-bar').style.width=`${(score/160)*100}%`;
+  },300);
+
+  // Build breakdown
+  const skillNames={reading:'📖 Чтение',writing:'✍️ Письмо',listening:'👂 Аудирование',speaking:'🎤 Говорение',vocabulary:'🔤 Словарный'};
+  const skillColors={reading:'var(--green)',writing:'var(--purple)',listening:'var(--red)',speaking:'var(--purple)',vocabulary:'var(--blue)'};
+  const maxPerSkill=60;
+  let bhtml='';
+  Object.keys(skillNames).forEach(k=>{
+    const s=Math.min(scores[k]||0,maxPerSkill);
+    const norm=Math.round((s/maxPerSkill)*100+score*0.3);
+    const display=Math.min(160,Math.max(10,norm));
+    const pct=Math.round((s/maxPerSkill)*100);
+    bhtml+=`<div class="breakdown-card">
+      <div class="breakdown-skill">${skillNames[k]}</div>
+      <div class="breakdown-score">${display}<small style="font-size:16px;color:var(--gray)">/160</small></div>
+      <div class="breakdown-bar"><div class="breakdown-bar-fill" style="width:${pct}%;background:${skillColors[k]}"></div></div>
+    </div>`;
+  });
+  document.getElementById('breakdown').innerHTML=bhtml;
+
+  // Advice
+  let advice='';
+  if(score<80) advice='<div class="advice-item"><span class="advice-icon">📖</span>Начни с уроков 1-5 — основы формата и стратегии.</div><div class="advice-item"><span class="advice-icon">🔤</span>Работай над словарным запасом: учи 10 слов в день из списка частотных DET-слов.</div><div class="advice-item"><span class="advice-icon">✍️</span>Практикуй Write About the Photo ежедневно — это быстрый рост баллов.</div>';
+  else if(score<115) advice='<div class="advice-item"><span class="advice-icon">🎤</span>Говорение — твоя точка роста. Практикуй Speak About the Topic по шаблону каждый день.</div><div class="advice-item"><span class="advice-icon">📖</span>Читай академические тексты на English ежедневно — 15 минут в день даёт результат.</div><div class="advice-item"><span class="advice-icon">✏️</span>Учи коннекторы для эссе: Furthermore, However, In addition, Consequently.</div>';
+  else if(score<135) advice='<div class="advice-item"><span class="advice-icon">🏆</span>Отличный результат! Для финального рывка: работай над академической лексикой.</div><div class="advice-item"><span class="advice-icon">🎤</span>Записывай свои ответы Speak About the Topic и слушай — так находишь ошибки произношения.</div><div class="advice-item"><span class="advice-icon">✍️</span>Пиши эссе на разные темы и сравнивай с примерами на 160 из нашего курса.</div>';
+  else advice='<div class="advice-item"><span class="advice-icon">🌟</span>Великолепно! Ты уже на уровне высокого балла.</div><div class="advice-item"><span class="advice-icon">🎯</span>Для 150+: обращай внимание на синонимы, избегай повторений слов.</div><div class="advice-item"><span class="advice-icon">📝</span>Сдавай реальный тест — ты готов!</div>';
+
+  document.getElementById('advice').innerHTML=`<div class="advice-h">🎯 Рекомендации для роста</div><div class="advice-items">${advice}</div>`;
+}
+
+function retryTest(){
+  document.getElementById('results').classList.remove('active');
+  startTest();
+}
+</script>
+</body>
+</html>

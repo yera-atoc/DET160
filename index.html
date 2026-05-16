@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>0to160 — Подготовка к DET на русском | 20 уроков + практика</title>
+<meta name="description" content="Подготовка к Duolingo English Test на русском языке. 20 уроков, 500+ вопросов практики, пробный тест. Первый структурированный курс DET для студентов СНГ.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#58cc02;--green2:#46a302;--green-light:#d7ffb8;--green-pale:#e5f9d0;
+  --blue:#1cb0f6;--blue-pale:#ddf4ff;
+  --purple:#ce82ff;--purple-pale:#f0d9ff;
+  --gold:#ffc800;--gold-pale:#fff0a0;
+  --red:#ff4b4b;--red-pale:#ffd9d9;
+  --navy:#131f24;--navy2:#1a2b34;
+  --gray:#afafaf;--gray2:#f7f7f7;--gray3:#e5e5e5;
+  --white:#ffffff;--tx:#3c3c3c;
+  --shadow-green:0 4px 0 #46a302;
+  --shadow-blue:0 4px 0 #0a8fc4;
+  --shadow-card:0 2px 0 #e5e5e5;
+  --r:16px;--r-sm:12px;--r-pill:100px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',sans-serif;background:#fff;color:var(--tx);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:#fff;border-bottom:2px solid var(--gray3);padding:0 20px}
+.nav-in{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--navy)}
+.logo-owl{width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.logo span{color:var(--green)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{font-size:14px;font-weight:700;color:var(--gray);padding:8px 14px;border-radius:var(--r-sm);transition:all .15s;text-transform:uppercase;letter-spacing:.04em}
+.nav-links a:hover{color:var(--tx);background:var(--gray2)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.btn-nav-ghost{font-size:14px;font-weight:700;color:var(--blue);border:2px solid var(--blue);padding:9px 20px;border-radius:var(--r-pill);transition:all .15s;text-transform:uppercase;letter-spacing:.04em}
+.btn-nav-ghost:hover{background:var(--blue);color:#fff}
+.btn-nav-primary{font-size:14px;font-weight:700;color:#fff;background:var(--green);border:2px solid var(--green);padding:9px 20px;border-radius:var(--r-pill);transition:all .15s;box-shadow:var(--shadow-green);text-transform:uppercase;letter-spacing:.04em}
+.btn-nav-primary:hover{background:var(--green2);border-color:var(--green2);transform:translateY(-1px)}
+.btn-nav-primary:active{transform:translateY(2px);box-shadow:none}
+
+/* HERO */
+.hero{min-height:100vh;padding:100px 20px 60px;background:linear-gradient(180deg,#fff 0%,#f0faf5 100%);display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.hero-blob-1{width:500px;height:500px;background:rgba(88,204,2,.12);top:-100px;right:-100px}
+.hero-blob-2{width:400px;height:400px;background:rgba(28,176,246,.08);bottom:-50px;left:-100px}
+.hero-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-content{}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green-pale);color:var(--green2);font-size:13px;font-weight:800;padding:6px 14px;border-radius:var(--r-pill);margin-bottom:24px;text-transform:uppercase;letter-spacing:.06em}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-h{font-family:'Nunito',sans-serif;font-size:clamp(36px,5vw,60px);font-weight:900;color:var(--navy);line-height:1.1;margin-bottom:20px;letter-spacing:-.02em}
+.hero-h .green{color:var(--green)}
+.hero-h .arrow{color:var(--gray);margin:0 6px}
+.hero-p{font-size:18px;color:#6b7280;line-height:1.7;margin-bottom:32px;font-weight:600}
+.hero-p strong{color:var(--tx)}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.btn-xl{font-family:'Nunito',sans-serif;font-size:17px;font-weight:800;padding:16px 36px;border-radius:var(--r-pill);transition:all .15s;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.04em}
+.btn-xl.green{background:var(--green);color:#fff;box-shadow:var(--shadow-green);border:2px solid var(--green)}
+.btn-xl.green:hover{background:var(--green2);border-color:var(--green2);transform:translateY(-2px);box-shadow:0 6px 0 #46a302}
+.btn-xl.green:active{transform:translateY(2px);box-shadow:none}
+.btn-xl.outline{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:var(--shadow-blue)}
+.btn-xl.outline:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+.hero-trust{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.trust-chip{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gray);background:var(--gray2);padding:6px 12px;border-radius:var(--r-pill)}
+.trust-chip .icon{font-size:16px}
+
+/* HERO VISUAL */
+.hero-visual{position:relative}
+.det-phone{background:var(--navy);border-radius:32px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.2);position:relative;max-width:360px;margin:0 auto}
+.det-phone-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.det-phone-logo{font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;color:#fff}
+.det-phone-logo span{color:var(--green)}
+.det-phone-score{font-family:'Nunito',sans-serif;font-size:28px;font-weight:900;color:var(--green);text-align:center;padding:16px;background:rgba(88,204,2,.1);border-radius:var(--r);border:2px solid rgba(88,204,2,.3);margin-bottom:16px}
+.det-phone-score small{font-size:14px;color:rgba(255,255,255,.5);display:block;font-weight:700}
+.det-progress-label{font-size:12px;font-weight:800;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.det-progress-bar{height:12px;background:rgba(255,255,255,.1);border-radius:var(--r-pill);overflow:hidden;margin-bottom:20px}
+.det-progress-fill{height:100%;background:linear-gradient(90deg,var(--green),#78e02a);border-radius:var(--r-pill);width:73%;position:relative}
+.det-progress-fill::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:18px;height:18px;background:#fff;border-radius:50%;border:3px solid var(--green)}
+.det-task{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.det-task-type{font-size:11px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.det-task-q{font-size:14px;font-weight:700;color:#fff;line-height:1.6}
+.det-task-q span{color:var(--gold);border-bottom:2px dashed var(--gold)}
+.det-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.det-choice{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.12);border-radius:var(--r-sm);padding:10px;font-size:13px;font-weight:700;color:rgba(255,255,255,.7);text-align:center;cursor:pointer;transition:all .15s}
+.det-choice.correct{background:rgba(88,204,2,.2);border-color:var(--green);color:var(--green)}
+.float-badge{position:absolute;background:#fff;border-radius:var(--r);padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.15);font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px}
+.float-badge.top-right{top:-20px;right:-30px;color:var(--green2)}
+.float-badge.bottom-left{bottom:20px;left:-30px;color:var(--blue)}
+
+/* STATS BAR */
+.statsbar{background:var(--navy);padding:32px 20px}
+.statsbar-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.stat-item{padding:20px 16px;text-align:center;border-right:1px solid rgba(255,255,255,.07)}
+.stat-item:last-child{border:none}
+.stat-num{font-family:'Nunito',sans-serif;font-size:36px;font-weight:900;color:var(--green);line-height:1}
+.stat-label{font-size:12px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+
+/* SECTIONS */
+.section{padding:80px 20px}
+.section-in{max-width:1200px;margin:0 auto}
+.section-tag{font-size:12px;font-weight:800;color:var(--green2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.section-h{font-family:'Nunito',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;color:var(--navy);line-height:1.15;margin-bottom:16px}
+.section-p{font-size:17px;color:#6b7280;line-height:1.7;font-weight:600;max-width:580px}
+.section-head{margin-bottom:48px}
+
+/* ABOUT DET */
+.about{background:#fff}
+.det-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.det-card{border:2px solid var(--gray3);border-radius:var(--r);padding:28px;background:#fff;transition:all .2s;box-shadow:var(--shadow-card)}
+.det-card:hover{border-color:var(--green);transform:translateY(-4px);box-shadow:0 8px 0 var(--green-pale)}
+.det-card-icon{width:52px;height:52px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:16px}
+.det-card-h{font-family:'Nunito',sans-serif;font-size:18px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.det-card-p{font-size:14px;color:#6b7280;line-height:1.7;font-weight:600}
+
+/* PATH / CURRICULUM */
+.path{background:var(--gray2);padding:80px 20px}
+.path-in{max-width:1200px;margin:0 auto}
+.path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.path-card{background:#fff;border:2px solid var(--gray3);border-radius:var(--r);padding:24px;box-shadow:var(--shadow-card);position:relative;overflow:hidden;transition:all .2s}
+.path-card:hover{border-color:var(--blue);transform:translateY(-3px)}
+.path-card-num{font-family:'Nunito',sans-serif;font-size:48px;font-weight:900;color:var(--gray3);line-height:1;margin-bottom:8px;position:absolute;top:16px;right:20px}
+.path-card-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:4px 12px;border-radius:var(--r-pill);margin-bottom:12px}
+.path-card-h{font-family:'Nunito',sans-serif;font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;padding-right:40px}
+.path-card-p{font-size:13px;color:#6b7280;line-height:1.6;font-weight:600}
+.path-card-lessons{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.lesson-chip{font-size:11px;font-weight:800;background:var(--gray2);color:var(--gray);padding:4px 10px;border-radius:var(--r-pill)}
+
+/* QUESTION TYPES */
+.qtypes{background:#fff;padding:80px 20px}
+.qtypes-in{max-width:1200px;margin:0 auto}
+.qtype-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.qtype-card{border:2px solid var(--gray3);border-radius:var(--r);padding:24px;background:#fff;cursor:pointer;transition:all .2s;box-shadow:var(--shadow-card);position:relative}
+.qtype-card:hover{transform:translateY(-4px)}
+.qtype-card[data-color="green"]:hover{border-color:var(--green);box-shadow:0 6px 0 var(--green-pale)}
+.qtype-card[data-color="blue"]:hover{border-color:var(--blue);box-shadow:0 6px 0 var(--blue-pale)}
+.qtype-card[data-color="purple"]:hover{border-color:var(--purple);box-shadow:0 6px 0 var(--purple-pale)}
+.qtype-card[data-color="gold"]:hover{border-color:var(--gold);box-shadow:0 6px 0 var(--gold-pale)}
+.qtype-badge{position:absolute;top:16px;right:16px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:var(--r-pill)}
+.badge-free{background:var(--green-pale);color:var(--green2)}
+.badge-pro{background:var(--gold-pale);color:#9a7a00}
+.qtype-icon{font-size:28px;margin-bottom:12px}
+.qtype-skill{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.qtype-h{font-family:'Nunito',sans-serif;font-size:17px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.qtype-p{font-size:13px;color:#6b7280;line-height:1.6;font-weight:600}
+.qtype-time{margin-top:10px;font-size:12px;font-weight:700;color:var(--gray);display:flex;align-items:center;gap:4px}
+
+/* MOCK TEST PROMO */
+.mocktest{background:linear-gradient(135deg,var(--navy) 0%,#1e3a4a 100%);padding:80px 20px;position:relative;overflow:hidden}
+.mocktest::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2358cc02' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.mocktest-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.mocktest-content .section-tag{color:var(--green)}
+.mocktest-content .section-h{color:#fff}
+.mocktest-content .section-p{color:rgba(255,255,255,.6)}
+.mocktest-features{margin:24px 0 32px;display:flex;flex-direction:column;gap:12px}
+.mocktest-feat{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:rgba(255,255,255,.8)}
+.mocktest-feat .check{width:24px;height:24px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0}
+.mocktest-visual{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1);border-radius:24px;padding:28px}
+.mock-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.mock-title{font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;color:#fff}
+.mock-timer{background:rgba(255,75,75,.2);border:2px solid var(--red);color:var(--red);font-family:'Nunito',sans-serif;font-size:18px;font-weight:900;padding:8px 16px;border-radius:var(--r-sm)}
+.mock-progress{margin-bottom:20px}
+.mock-prog-top{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:rgba(255,255,255,.4);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.mock-prog-bar{height:8px;background:rgba(255,255,255,.1);border-radius:var(--r-pill);overflow:hidden}
+.mock-prog-fill{height:100%;background:var(--green);border-radius:var(--r-pill);width:35%}
+.mock-sections{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.mock-section{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-sm);padding:12px;text-align:center}
+.mock-section.done{background:rgba(88,204,2,.15);border-color:rgba(88,204,2,.3)}
+.mock-section.active{background:rgba(28,176,246,.15);border-color:rgba(28,176,246,.4);animation:pulse-border 2s ease-in-out infinite}
+@keyframes pulse-border{0%,100%{border-color:rgba(28,176,246,.4)}50%{border-color:rgba(28,176,246,.8)}}
+.mock-section-icon{font-size:20px;margin-bottom:4px}
+.mock-section-name{font-size:11px;font-weight:800;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.04em}
+.mock-section.done .mock-section-name{color:var(--green)}
+.mock-section.active .mock-section-name{color:var(--blue)}
+
+/* WHY US */
+.why{background:var(--gray2);padding:80px 20px}
+.why-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.compare-table{background:#fff;border:2px solid var(--gray3);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-card)}
+.compare-head{display:grid;grid-template-columns:2fr 1fr 1fr;padding:16px 20px;background:var(--gray2);border-bottom:2px solid var(--gray3)}
+.compare-head span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--gray);text-align:center}
+.compare-head span:first-child{text-align:left}
+.compare-row-tbl{display:grid;grid-template-columns:2fr 1fr 1fr;padding:14px 20px;border-bottom:1px solid var(--gray3);align-items:center}
+.compare-row-tbl:last-child{border:none}
+.compare-row-tbl:hover{background:var(--gray2)}
+.compare-row-label{font-size:14px;font-weight:700;color:var(--tx)}
+.compare-cell{text-align:center;font-size:14px;font-weight:800}
+.cell-yes{color:var(--green)}
+.cell-no{color:rgba(175,175,175,.6);text-decoration:line-through}
+.why-points{display:flex;flex-direction:column;gap:20px}
+.why-point{display:flex;align-items:flex-start;gap:16px;padding:20px;background:#fff;border:2px solid var(--gray3);border-radius:var(--r);box-shadow:var(--shadow-card);transition:all .2s}
+.why-point:hover{border-color:var(--green);transform:translateX(4px)}
+.why-point-icon{width:48px;height:48px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.why-point-h{font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.why-point-p{font-size:13px;color:#6b7280;line-height:1.6;font-weight:600}
+
+/* PRICING */
+.pricing{background:#fff;padding:80px 20px}
+.pricing-in{max-width:900px;margin:0 auto}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.price-card{border:2px solid var(--gray3);border-radius:var(--r);padding:32px;background:#fff;box-shadow:var(--shadow-card);position:relative}
+.price-card.featured{border-color:var(--green);border-width:3px;box-shadow:0 4px 0 var(--green)}
+.price-badge-top{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:12px;font-weight:900;padding:5px 20px;border-radius:var(--r-pill);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;font-family:'Nunito',sans-serif}
+.price-tier{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--gray);margin-bottom:12px}
+.price-amount{font-family:'Nunito',sans-serif;font-size:52px;font-weight:900;color:var(--navy);line-height:1;margin-bottom:4px}
+.price-amount sup{font-size:22px;vertical-align:super}
+.price-period{font-size:13px;font-weight:700;color:var(--gray);margin-bottom:28px}
+.price-items{list-style:none;margin-bottom:28px;display:flex;flex-direction:column;gap:2px}
+.price-items li{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:700;color:var(--tx);padding:10px 0;border-bottom:1px solid var(--gray3)}
+.price-items li:last-child{border:none}
+.price-items li .pi{font-size:16px;flex-shrink:0;margin-top:1px}
+.pi-yes{color:var(--green)}
+.pi-no{color:var(--gray3)}
+.price-items li.off{color:var(--gray)}
+.btn-price{display:block;text-align:center;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;padding:14px;border-radius:var(--r-pill);transition:all .15s;text-transform:uppercase;letter-spacing:.06em}
+.btn-price.green{background:var(--green);color:#fff;box-shadow:var(--shadow-green);border:2px solid var(--green)}
+.btn-price.green:hover{background:var(--green2);border-color:var(--green2);transform:translateY(-2px)}
+.btn-price.green:active{transform:translateY(2px);box-shadow:none}
+.btn-price.outline-blue{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:var(--shadow-blue)}
+.btn-price.outline-blue:hover{background:var(--blue);color:#fff}
+.price-note{text-align:center;margin-top:10px;font-size:13px;font-weight:700;color:var(--gray)}
+.price-note a{color:var(--green2)}
+
+/* REVIEWS */
+.reviews{background:var(--navy);padding:80px 20px}
+.reviews-in{max-width:1200px;margin:0 auto}
+.reviews .section-tag{color:var(--green)}
+.reviews .section-h{color:#fff}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.review-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:24px;transition:all .2s}
+.review-card:hover{background:rgba(255,255,255,.08);transform:translateY(-3px)}
+.review-stars{color:var(--gold);font-size:18px;margin-bottom:12px;letter-spacing:2px}
+.review-text{font-size:15px;color:rgba(255,255,255,.8);line-height:1.75;margin-bottom:20px;font-weight:600;font-style:italic}
+.review-author{display:flex;align-items:center;gap:12px}
+.review-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-size:18px;font-weight:900;color:#fff;flex-shrink:0}
+.review-name{font-size:14px;font-weight:800;color:#fff}
+.review-score{font-size:12px;font-weight:700;color:var(--green);margin-top:2px}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,#e5f9d0,#ddf4ff);padding:80px 20px;text-align:center}
+.cta-in{max-width:600px;margin:0 auto}
+.cta-icon{font-size:64px;margin-bottom:16px;display:block;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.cta-h{font-family:'Nunito',sans-serif;font-size:clamp(28px,5vw,48px);font-weight:900;color:var(--navy);margin-bottom:16px;line-height:1.1}
+.cta-h span{color:var(--green)}
+.cta-p{font-size:17px;color:#6b7280;font-weight:600;margin-bottom:32px;line-height:1.6}
+
+/* FOOTER */
+footer{background:var(--navy);padding:40px 20px;border-top:2px solid rgba(255,255,255,.07)}
+.footer-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-logo{font-family:'Nunito',sans-serif;font-size:20px;font-weight:900;color:#fff}
+.footer-logo span{color:var(--green)}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:13px;font-weight:700;color:rgba(255,255,255,.4);transition:color .15s}
+.footer-links a:hover{color:rgba(255,255,255,.8)}
+.footer-copy{width:100%;text-align:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.2);margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06)}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:none}
+
+/* MOBILE */
+@media(max-width:900px){
+  .hero-in,.mocktest-in,.why-in{grid-template-columns:1fr}
+  .det-phone{display:none}
+  .mocktest-visual{display:none}
+  .statsbar-in{grid-template-columns:repeat(2,1fr)}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.07)}
+  .det-cards,.path-grid,.qtype-grid,.pricing-grid,.reviews-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .why-in{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .hero-btns{flex-direction:column}
+  .btn-xl{justify-content:center}
+}
+</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="logo">
+      <div class="logo-owl">🦉</div>
+      0<span>to</span>160
+    </a>
+    <div class="nav-links">
+      <a href="#about">О тесте</a>
+      <a href="#types">Типы вопросов</a>
+      <a href="lessons.html">Уроки</a>
+      <a href="mock-test.html">Пробный тест</a>
+      <a href="#pricing">Цены</a>
+    </div>
+    <div class="nav-right">
+      <a href="activate.html" class="btn-nav-ghost">🔑 Активация</a>
+      <a href="lessons.html" class="btn-nav-primary">Начать бесплатно</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-in">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span>Первый курс DET на русском языке</div>
+      <h1 class="hero-h">Сдай Duolingo<br><span class="green">с 0</span><span class="arrow">→</span><span class="green">160</span></h1>
+      <p class="hero-p">Подготовка к <strong>Duolingo English Test</strong> на русском. Уроки, практика, пробный тест — всё в одном месте.</p>
+      <div class="hero-btns">
+        <a href="lessons.html" class="btn-xl green">Начать бесплатно →</a>
+        <a href="mock-test.html" class="btn-xl outline">Пробный тест</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-chip"><span class="icon">📚</span>20 уроков</div>
+        <div class="trust-chip"><span class="icon">✏️</span>500+ вопросов</div>
+        <div class="trust-chip"><span class="icon">🎯</span>9 типов заданий</div>
+        <div class="trust-chip"><span class="icon">🇰🇿</span>На русском</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="float-badge top-right">🏆 Score: 145</div>
+      <div class="det-phone">
+        <div class="det-phone-top">
+          <div class="det-phone-logo">0<span>to</span>160</div>
+          <div style="font-size:12px;font-weight:800;color:rgba(255,255,255,.4)">УРОК 7/20</div>
+        </div>
+        <div class="det-phone-score">
+          <small>Текущий результат</small>
+          130 → 160 🎯
+        </div>
+        <div class="det-progress-label">Прогресс урока</div>
+        <div class="det-progress-bar"><div class="det-progress-fill"></div></div>
+        <div class="det-task">
+          <div class="det-task-type">📖 Read and Complete</div>
+          <div class="det-task-q">The scientist made a remarkable <span>discov___</span> about climate change.</div>
+          <div class="det-choices">
+            <div class="det-choice">discovment</div>
+            <div class="det-choice correct">✓ discovery</div>
+            <div class="det-choice">discovation</div>
+            <div class="det-choice">discoving</div>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge bottom-left">⚡ Streak: 7 дней</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="statsbar">
+  <div class="statsbar-in">
+    <div class="stat-item"><div class="stat-num">20+</div><div class="stat-label">Уроков</div></div>
+    <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Вопросов</div></div>
+    <div class="stat-item"><div class="stat-num">9</div><div class="stat-label">Типов заданий</div></div>
+    <div class="stat-item"><div class="stat-num">#1</div><div class="stat-label">Курс на русском</div></div>
+  </div>
+</div>
+
+<!-- ABOUT DET -->
+<section class="section about" id="about">
+  <div class="section-in">
+    <div class="section-head fade-up">
+      <div class="section-tag">Что такое DET</div>
+      <h2 class="section-h">Duolingo English Test —<br>быстро, дёшево, признанно</h2>
+      <p class="section-p">Принимается в 5000+ университетах мира. Всего $65. Занимает 1 час. Результаты за 2 дня.</p>
+    </div>
+    <div class="det-cards">
+      <div class="det-card fade-up">
+        <div class="det-card-icon" style="background:#e5f9d0">⏱️</div>
+        <div class="det-card-h">Всего 1 час</div>
+        <div class="det-card-p">Тест занимает около 60 минут. Сдавай дома, без тестовых центров. Никаких лишних поездок.</div>
+      </div>
+      <div class="det-card fade-up">
+        <div class="det-card-icon" style="background:#ddf4ff">💸</div>
+        <div class="det-card-h">Всего $65</div>
+        <div class="det-card-p">В 5–10 раз дешевле IELTS и TOEFL. Пересдача раз в 21 день. Пересылка результатов — бесплатно.</div>
+      </div>
+      <div class="det-card fade-up">
+        <div class="det-card-icon" style="background:#f0d9ff">🏫</div>
+        <div class="det-card-h">5000+ университетов</div>
+        <div class="det-card-p">MIT, Stanford, NYU, Warwick, UCL — большинство ведущих вузов принимают DET без вопросов.</div>
+      </div>
+      <div class="det-card fade-up">
+        <div class="det-card-icon" style="background:#fff0a0">📊</div>
+        <div class="det-card-h">Шкала 10–160</div>
+        <div class="det-card-p">Большинство университетов требуют 105–120+. Мы шаг за шагом ведём тебя к нужному баллу.</div>
+      </div>
+      <div class="det-card fade-up">
+        <div class="det-card-icon" style="background:#ffd9d9">🤖</div>
+        <div class="det-card-h">AI-проверка</div>
+        <div class="det-card-p">Тест оценивается AI + командой Duolingo. Нужно понимать как думает система — мы объясняем.</div>
+      </div>
+      <div class="det-card fade-up">
+        <div class="det-card-icon" style="background:#e5f9d0">📅</div>
+        <div class="det-card-h">Результат за 2 дня</div>
+        <div class="det-card-p">Не нужно ждать месяц. Через 48 часов результаты готовы и сразу отправляются в вузы.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM PATH -->
+<section class="path">
+  <div class="path-in">
+    <div class="section-head fade-up">
+      <div class="section-tag">Программа</div>
+      <h2 class="section-h">Путь от 0 до 160</h2>
+      <p class="section-p">Структурированный план из 4 этапов. Каждый урок строится на предыдущем — никаких пропусков.</p>
+    </div>
+    <div class="path-grid">
+      <div class="path-card fade-up">
+        <div class="path-card-num">01</div>
+        <div class="path-card-tag" style="background:#e5f9d0;color:#2d8a00">📖 Уроки 1–5</div>
+        <div class="path-card-h">Основы и формат теста</div>
+        <div class="path-card-p">Структура DET, как думает AI-проверщик, основные стратегии и тайм-менеджмент.</div>
+        <div class="path-card-lessons">
+          <span class="lesson-chip">Урок 1: Что такое DET</span>
+          <span class="lesson-chip">Урок 2: Как считаются баллы</span>
+          <span class="lesson-chip">Урок 3: Стратегии</span>
+          <span class="lesson-chip">Урок 4: AI-мышление</span>
+          <span class="lesson-chip">Урок 5: Тайм-менеджмент</span>
+        </div>
+      </div>
+      <div class="path-card fade-up">
+        <div class="path-card-num">02</div>
+        <div class="path-card-tag" style="background:#ddf4ff;color:#0066a0">✍️ Уроки 6–10</div>
+        <div class="path-card-h">Чтение и словарный запас</div>
+        <div class="path-card-p">Read and Complete, Fill in the Blanks, Interactive Reading — разбираем каждый тип досконально.</div>
+        <div class="path-card-lessons">
+          <span class="lesson-chip">Урок 6: Read & Complete</span>
+          <span class="lesson-chip">Урок 7: Word banks</span>
+          <span class="lesson-chip">Урок 8: Real words</span>
+          <span class="lesson-chip">Урок 9: Fill in the Blanks</span>
+          <span class="lesson-chip">Урок 10: Стратегия чтения</span>
+        </div>
+      </div>
+      <div class="path-card fade-up">
+        <div class="path-card-num">03</div>
+        <div class="path-card-tag" style="background:#f0d9ff;color:#7a00c8">🎤 Уроки 11–15</div>
+        <div class="path-card-h">Говорение и аудирование</div>
+        <div class="path-card-p">Speak About the Photo, Speak About the Topic, Read Aloud, Listen and Type — произношение и беглость.</div>
+        <div class="path-card-lessons">
+          <span class="lesson-chip">Урок 11: Speak Photo</span>
+          <span class="lesson-chip">Урок 12: Speak Topic</span>
+          <span class="lesson-chip">Урок 13: Read Aloud</span>
+          <span class="lesson-chip">Урок 14: Listen & Type</span>
+          <span class="lesson-chip">Урок 15: Произношение</span>
+        </div>
+      </div>
+      <div class="path-card fade-up">
+        <div class="path-card-num">04</div>
+        <div class="path-card-tag" style="background:#fff0a0;color:#9a7a00">✍️ Уроки 16–20</div>
+        <div class="path-card-h">Письмо и финальная подготовка</div>
+        <div class="path-card-p">Write About the Photo, Write About the Topic, академическое эссе и финальный пробный тест.</div>
+        <div class="path-card-lessons">
+          <span class="lesson-chip">Урок 16: Write Photo</span>
+          <span class="lesson-chip">Урок 17: Essay структура</span>
+          <span class="lesson-chip">Урок 18: Ошибки на 160</span>
+          <span class="lesson-chip">Урок 19: Финал-стратегия</span>
+          <span class="lesson-chip">Урок 20: Пробный тест</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="lessons.html" class="btn-xl green" style="display:inline-flex">Начать обучение →</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTION TYPES -->
+<section class="qtypes" id="types">
+  <div class="qtypes-in">
+    <div class="section-head fade-up">
+      <div class="section-tag">Типы вопросов</div>
+      <h2 class="section-h">9 типов заданий DET.<br>Разбираем каждый.</h2>
+      <p class="section-p">Знаешь формат — знаешь как получить баллы. Без сюрпризов на реальном тесте.</p>
+    </div>
+    <div class="qtype-grid">
+      <div class="qtype-card fade-up" data-color="green">
+        <div class="qtype-badge badge-free">Бесплатно</div>
+        <div class="qtype-icon">📖</div>
+        <div class="qtype-skill" style="color:var(--green2)">Чтение • Словарный запас</div>
+        <div class="qtype-h">Read and Complete</div>
+        <div class="qtype-p">Заполни пропуски в тексте. Тест проверяет словарный запас и понимание контекста. Встречается несколько раз.</div>
+        <div class="qtype-time">⏱️ 30–45 сек на вопрос</div>
+      </div>
+      <div class="qtype-card fade-up" data-color="blue">
+        <div class="qtype-badge badge-free">Бесплатно</div>
+        <div class="qtype-icon">✍️</div>
+        <div class="qtype-skill" style="color:var(--blue)">Письмо • Грамматика</div>
+        <div class="qtype-h">Write About the Photo</div>
+        <div class="qtype-p">Опиши фото одним точным предложением за 1 минуту. Ключ — грамматика без ошибок и точная лексика.</div>
+        <div class="qtype-time">⏱️ 1 минута</div>
+      </div>
+      <div class="qtype-card fade-up" data-color="purple">
+        <div class="qtype-badge badge-free">Бесплатно</div>
+        <div class="qtype-icon">🎤</div>
+        <div class="qtype-skill" style="color:var(--purple)">Говорение • Произношение</div>
+        <div class="qtype-h">Speak About the Photo</div>
+        <div class="qtype-p">Расскажи о фото вслух за 90 секунд. Произношение, беглость и разнообразие лексики решают балл.</div>
+        <div class="qtype-time">⏱️ 90 секунд</div>
+      </div>
+      <div class="qtype-card fade-up" data-color="gold">
+        <div class="qtype-badge badge-pro">Практика</div>
+        <div class="qtype-icon">👂</div>
+        <div class="qtype-skill" style="color:#9a7a00">Аудирование • Орфография</div>
+        <div class="qtype-h">Listen and Type</div>
+        <div class="qtype-p">Услышь фразу и напечатай слово в слово. Проверяет аудирование, орфографию и внимательность.</div>
+        <div class="qtype-time">⏱️ ~30 сек на вопрос</div>
+      </div>
+      <div class="qtype-card fade-up" data-color="blue">
+        <div class="qtype-badge badge-pro">Практика</div>
+        <div class="qtype-icon">✏️</div>
+        <div class="qtype-skill" style="color:var(--blue)">Письмо • Академический стиль</div>
+        <div class="qtype-h">Write About the Topic</div>
+        <div class="qtype-p">Эссе на академическую тему за 5 минут. Нужна чёткая структура: тезис, аргументы, вывод.</div>
+        <div class="qtype-time">⏱️ 3–5 минут</div>
+      </div>
+      <div class="qtype-card fade-up" data-color="purple">
+        <div class="qtype-badge badge-pro">Практика</div>
+        <div class="qtype-icon">🎙️</div>
+        <div class="qtype-skill" style="color:var(--purple)">Говорение • Беглость</div>
+        <div class="qtype-h">Speak About the Topic</div>
+        <div class="qtype-p">Развёрнутый монолог на академическую тему за 3 минуты. Самое тренируемое задание. Готовим шаблоны.</div>
+        <div class="qtype-time">⏱️ 3 минуты</div>
+      </div>
+      <div class="qtype-card fade-up" data-color="green">
+        <div class="qtype-badge badge-pro">Практика</div>
+        <div class="qtype-icon">📢</div>
+        <div class="qtype-skill" style="color:var(--green2)">Чтение вслух • Интонация</div>
+        <div class="qtype-h">Read Aloud</div>
+        <div class="qtype-p">Прочитай текст вслух за 20 секунд. Проверяется произношение, паузы и естественная интонация.</div>
+        <div class="qtype-time">⏱️ 20 секунд</div>
+      </div>
+      <div class="qtype-card fade-up" data-color="blue">
+        <div class="qtype-badge badge-pro">Практика</div>
+        <div class="qtype-icon">🔤</div>
+        <div class="qtype-skill" style="color:var(--blue)">Словарный запас</div>
+        <div class="qtype-h">Interactive Reading</div>
+        <div class="qtype-p">Выбери настоящие английские слова среди выдуманных. Проверяет глубину словарного запаса.</div>
+        <div class="qtype-time">⏱️ ~10 сек на слово</div>
+      </div>
+      <div class="qtype-card fade-up" data-color="gold">
+        <div class="qtype-badge badge-pro">Практика</div>
+        <div class="qtype-icon">📝</div>
+        <div class="qtype-skill" style="color:#9a7a00">Грамматика • Контекст</div>
+        <div class="qtype-h">Fill in the Blanks</div>
+        <div class="qtype-p">Заполни пропуски в предложениях под таймером. Грамматика, лексика и скорость мышления.</div>
+        <div class="qtype-time">⏱️ 30 сек на вопрос</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCK TEST PROMO -->
+<section class="mocktest">
+  <div class="mocktest-in">
+    <div class="mocktest-content">
+      <div class="section-tag">Пробный тест</div>
+      <h2 class="section-h">Реальный DET-формат<br>прямо здесь</h2>
+      <p class="section-p">Почувствуй реальный тест — таймер, адаптивные вопросы, все 9 типов заданий. Знай свой уровень до сдачи.</p>
+      <div class="mocktest-features">
+        <div class="mocktest-feat"><div class="check">✓</div>Все 9 типов вопросов как в настоящем DET</div>
+        <div class="mocktest-feat"><div class="check">✓</div>Таймер на каждое задание</div>
+        <div class="mocktest-feat"><div class="check">✓</div>Результат с разбивкой по секциям</div>
+        <div class="mocktest-feat"><div class="check">✓</div>Разбор ошибок и рекомендации</div>
+        <div class="mocktest-feat"><div class="check">✓</div>Примеры ответов на 160 баллов</div>
+      </div>
+      <a href="mock-test.html" class="btn-xl green" style="display:inline-flex">Начать пробный тест →</a>
+    </div>
+    <div class="mocktest-visual">
+      <div class="mock-header">
+        <div class="mock-title">🧪 Пробный тест DET</div>
+        <div class="mock-timer">⏱️ 47:23</div>
+      </div>
+      <div class="mock-progress">
+        <div class="mock-prog-top"><span>Прогресс</span><span>7 / 20 вопросов</span></div>
+        <div class="mock-prog-bar"><div class="mock-prog-fill"></div></div>
+      </div>
+      <div class="mock-sections">
+        <div class="mock-section done"><div class="mock-section-icon">📖</div><div class="mock-section-name">Чтение ✓</div></div>
+        <div class="mock-section active"><div class="mock-section-icon">✍️</div><div class="mock-section-name">Письмо ►</div></div>
+        <div class="mock-section"><div class="mock-section-icon">🎤</div><div class="mock-section-name">Говорение</div></div>
+        <div class="mock-section"><div class="mock-section-icon">👂</div><div class="mock-section-name">Аудирование</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="why-in">
+    <div class="why-points fade-up">
+      <div class="section-tag">Почему 0to160</div>
+      <h2 class="section-h">DET по-русски.<br>Без компромиссов.</h2>
+      <div class="why-point">
+        <div class="why-point-icon" style="background:#e5f9d0">🇷🇺</div>
+        <div><div class="why-point-h">Первый и единственный на русском</div><div class="why-point-p">Объясняем стратегии на родном языке. Думаешь по-русски — учись по-русски.</div></div>
+      </div>
+      <div class="why-point">
+        <div class="why-point-icon" style="background:#ddf4ff">🎯</div>
+        <div><div class="why-point-h">Стратегии для русскоязычных</div><div class="why-point-p">Знаем типичные ошибки казахстанских и российских студентов. Разбираем их конкретно.</div></div>
+      </div>
+      <div class="why-point">
+        <div class="why-point-icon" style="background:#fff0a0">💰</div>
+        <div><div class="why-point-h">Доступная цена — навсегда</div><div class="why-point-p">Единоразово 19 900 ₸ вместо ежемесячных подписок на иностранных платформах.</div></div>
+      </div>
+      <div class="why-point">
+        <div class="why-point-icon" style="background:#f0d9ff">🧪</div>
+        <div><div class="why-point-h">Пробный тест в реальном формате</div><div class="why-point-p">Полная симуляция DET — таймер, адаптивность, все типы заданий. Нигде больше на русском нет.</div></div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="compare-table">
+        <div class="compare-head">
+          <span>Функция</span>
+          <span>Другие</span>
+          <span>0to160</span>
+        </div>
+        <div class="compare-row-tbl">
+          <div class="compare-row-label">Язык обучения</div>
+          <div class="compare-cell cell-no">English only</div>
+          <div class="compare-cell cell-yes">✓ Русский</div>
+        </div>
+        <div class="compare-row-tbl">
+          <div class="compare-row-label">Стратегии для СНГ</div>
+          <div class="compare-cell cell-no">Нет</div>
+          <div class="compare-cell cell-yes">✓ Да</div>
+        </div>
+        <div class="compare-row-tbl">
+          <div class="compare-row-label">Пробный тест DET</div>
+          <div class="compare-cell cell-no">Нет</div>
+          <div class="compare-cell cell-yes">✓ Да</div>
+        </div>
+        <div class="compare-row-tbl">
+          <div class="compare-row-label">Разбор ошибок</div>
+          <div class="compare-cell cell-no">Нет</div>
+          <div class="compare-cell cell-yes">✓ Да</div>
+        </div>
+        <div class="compare-row-tbl">
+          <div class="compare-row-label">Цена</div>
+          <div class="compare-cell cell-no">Подписка</div>
+          <div class="compare-cell cell-yes">✓ 19 900 ₸</div>
+        </div>
+        <div class="compare-row-tbl">
+          <div class="compare-row-label">Структурированный план</div>
+          <div class="compare-cell cell-no">Нет</div>
+          <div class="compare-cell cell-yes">✓ 20 уроков</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-in">
+    <div class="section-head fade-up" style="text-align:center">
+      <div class="section-tag" style="text-align:center">Доступ</div>
+      <h2 class="section-h" style="text-align:center;max-width:none">Начни бесплатно. Практикуйся серьёзно.</h2>
+      <p class="section-p" style="text-align:center;margin:0 auto">Уроки открыты для всех. Полная платформа — для тех, кто готов к результату.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card fade-up">
+        <div class="price-tier">Бесплатно</div>
+        <div class="price-amount">0<sup>₸</sup></div>
+        <div class="price-period">навсегда бесплатно</div>
+        <ul class="price-items">
+          <li><span class="pi pi-yes">✓</span>20 уроков подготовки к DET</li>
+          <li><span class="pi pi-yes">✓</span>Разбор всех 9 типов вопросов</li>
+          <li><span class="pi pi-yes">✓</span>Стратегии и советы</li>
+          <li><span class="pi pi-yes">✓</span>Базовая практика</li>
+          <li class="off"><span class="pi pi-no">✗</span>Полная практика (500+ вопросов)</li>
+          <li class="off"><span class="pi pi-no">✗</span>Пробный тест в DET-формате</li>
+          <li class="off"><span class="pi pi-no">✗</span>Разбор ошибок с примерами</li>
+        </ul>
+        <a href="lessons.html" class="btn-price outline-blue">Начать уроки</a>
+      </div>
+      <div class="price-card featured fade-up">
+        <div class="price-badge-top">✦ Рекомендуется</div>
+        <div class="price-tier">Полный доступ</div>
+        <div class="price-amount">19 900<sup>₸</sup></div>
+        <div class="price-period">единоразово · навсегда</div>
+        <ul class="price-items">
+          <li><span class="pi pi-yes">✓</span>20 уроков подготовки к DET</li>
+          <li><span class="pi pi-yes">✓</span>500+ практических вопросов</li>
+          <li><span class="pi pi-yes">✓</span>Все 9 типов заданий с ответами</li>
+          <li><span class="pi pi-yes">✓</span>Пробный тест в DET-формате</li>
+          <li><span class="pi pi-yes">✓</span>Разбор ошибок с объяснениями</li>
+          <li><span class="pi pi-yes">✓</span>Примеры ответов на 160 баллов</li>
+          <li><span class="pi pi-yes">✓</span>Доступ навсегда + обновления</li>
+        </ul>
+        <a href="https://wa.me/+77772327571?text=Хочу+купить+0to160+практику" class="btn-price green">Купить доступ →</a>
+        <p class="price-note">Уже оплатил? <a href="activate.html">Ввести код →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-in">
+    <div class="section-head fade-up">
+      <div class="section-tag">Отзывы</div>
+      <h2 class="section-h">Студенты уже сдали</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Искала подготовку на русском — не могла найти ничего нормального. 0to160 — первый ресурс, где всё понятно объяснено. Сдала с 115!"</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:var(--green)">А</div>
+          <div><div class="review-name">Айгерим К.</div><div class="review-score">Score: 115 · Almaty, KZ</div></div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Готовился по YouTube на английском — не заходило. Здесь та же информация по-русски с разбором под DET. Результат: 125."</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:var(--blue)">Д</div>
+          <div><div class="review-name">Дамир Т.</div><div class="review-score">Score: 125 · Astana, KZ</div></div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Speak About the Topic давался сложнее всего. Структура из урока помогла — 130 с первой попытки. Рекомендую!"</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:var(--purple)">М</div>
+          <div><div class="review-name">Малика С.</div><div class="review-score">Score: 130 · Shymkent, KZ</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-in">
+    <span class="cta-icon">🦉</span>
+    <h2 class="cta-h fade-up">Начни подготовку<br>к <span>DET</span> сегодня</h2>
+    <p class="cta-p fade-up">Первые 3 урока открыты для всех — без регистрации и оплаты.</p>
+    <div class="hero-btns" style="justify-content:center">
+      <a href="lessons.html" class="btn-xl green">Начать бесплатно →</a>
+      <a href="mock-test.html" class="btn-xl outline">Пробный тест</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-in">
+    <div class="footer-logo">0<span>to</span>160</div>
+    <div class="footer-links">
+      <a href="#about">О тесте</a>
+      <a href="#types">Типы вопросов</a>
+      <a href="lessons.html">Уроки</a>
+      <a href="mock-test.html">Пробный тест</a>
+      <a href="#pricing">Цены</a>
+      <a href="activate.html">Активация</a>
+      <a href="https://wa.me/+77772327571">Контакт</a>
+    </div>
+  </div>
+  <div class="footer-in"><div class="footer-copy">© 2025 0to160 · Не является официальным ресурсом Duolingo · Duolingo® — зарегистрированный товарный знак Duolingo Inc.</div></div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }});
+}, {threshold: 0.1});
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

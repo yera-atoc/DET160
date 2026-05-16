@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Уроки — 0to160 | Подготовка к DET</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#58cc02;--green2:#46a302;--green-pale:#e5f9d0;--blue:#1cb0f6;--blue-pale:#ddf4ff;--purple:#ce82ff;--purple-pale:#f0d9ff;--gold:#ffc800;--gold-pale:#fff0a0;--red:#ff4b4b;--red-pale:#ffd9d9;--navy:#131f24;--gray:#afafaf;--gray2:#f7f7f7;--gray3:#e5e5e5;--tx:#3c3c3c;--r:16px;--r-sm:12px;--r-pill:100px;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito Sans',sans-serif;background:var(--gray2);color:var(--tx)}
+a{text-decoration:none;color:inherit}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:#fff;border-bottom:2px solid var(--gray3);padding:0 20px}
+.nav-in{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--navy)}
+.logo span{color:var(--green)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.btn-nav{font-size:14px;font-weight:700;color:var(--blue);border:2px solid var(--blue);padding:9px 20px;border-radius:var(--r-pill);transition:all .15s;text-transform:uppercase;letter-spacing:.04em}
+.btn-nav:hover{background:var(--blue);color:#fff}
+.btn-nav-g{font-size:14px;font-weight:700;color:#fff;background:var(--green);border:2px solid var(--green);padding:9px 20px;border-radius:var(--r-pill);transition:all .15s;box-shadow:0 3px 0 var(--green2);text-transform:uppercase;letter-spacing:.04em}
+.btn-nav-g:hover{background:var(--green2)}
+
+.page{padding:80px 20px 60px;min-height:100vh}
+.page-in{max-width:1100px;margin:0 auto}
+
+/* HEADER */
+.lessons-header{background:#fff;border-radius:var(--r);border:2px solid var(--gray3);padding:32px;margin-bottom:24px;box-shadow:0 2px 0 var(--gray3);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.lessons-header-left h1{font-family:'Nunito',sans-serif;font-size:28px;font-weight:900;color:var(--navy);margin-bottom:6px}
+.lessons-header-left p{font-size:15px;font-weight:600;color:var(--gray);line-height:1.5}
+.progress-overview{display:flex;align-items:center;gap:20px}
+.prog-circle{position:relative;width:80px;height:80px}
+.prog-circle svg{transform:rotate(-90deg)}
+.prog-circle-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-size:18px;font-weight:900;color:var(--green)}
+.prog-circle-text small{font-size:10px;font-weight:800;color:var(--gray);text-transform:uppercase}
+.prog-stats{display:flex;gap:16px}
+.prog-stat{text-align:center}
+.prog-stat-num{font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--navy)}
+.prog-stat-label{font-size:11px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.06em}
+
+/* PATH */
+.path-section{margin-bottom:32px}
+.path-section-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.path-section-tag{font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;color:#fff;padding:6px 18px;border-radius:var(--r-pill);text-transform:uppercase;letter-spacing:.06em}
+.path-section-title{font-family:'Nunito',sans-serif;font-size:18px;font-weight:800;color:var(--navy)}
+.path-section-meta{font-size:13px;font-weight:700;color:var(--gray);margin-left:auto}
+
+/* LESSON CARDS */
+.lessons-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.lesson-card{background:#fff;border:2px solid var(--gray3);border-radius:var(--r);padding:20px 16px;text-align:center;cursor:pointer;transition:all .2s;box-shadow:0 2px 0 var(--gray3);position:relative;text-decoration:none;display:block}
+.lesson-card.available:hover{transform:translateY(-4px);box-shadow:0 8px 0 var(--hover-shadow,var(--gray3))}
+.lesson-card.available[data-color="green"]:hover{border-color:var(--green);box-shadow:0 6px 0 var(--green-pale)}
+.lesson-card.available[data-color="blue"]:hover{border-color:var(--blue);box-shadow:0 6px 0 var(--blue-pale)}
+.lesson-card.available[data-color="purple"]:hover{border-color:var(--purple);box-shadow:0 6px 0 var(--purple-pale)}
+.lesson-card.available[data-color="gold"]:hover{border-color:var(--gold);box-shadow:0 6px 0 var(--gold-pale)}
+.lesson-card.locked{opacity:.55;cursor:not-allowed}
+.lesson-card.locked:hover{transform:none;box-shadow:0 2px 0 var(--gray3)}
+.lesson-card.completed{border-color:var(--green);background:var(--green-pale)}
+.lesson-num{font-family:'Nunito',sans-serif;font-size:11px;font-weight:900;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.lesson-icon{font-size:32px;margin-bottom:10px;display:block}
+.lesson-name{font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:var(--navy);line-height:1.3;margin-bottom:8px}
+.lesson-badge{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:var(--r-pill);display:inline-block}
+.badge-free{background:var(--green-pale);color:var(--green2)}
+.badge-pro{background:var(--gold-pale);color:#9a7a00}
+.badge-done{background:var(--green);color:#fff}
+.lock-icon{position:absolute;top:12px;right:12px;font-size:14px}
+.lesson-card.current{border-color:var(--blue);border-width:3px;box-shadow:0 0 0 4px rgba(28,176,246,.15)}
+.current-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:10px;font-weight:900;padding:3px 10px;border-radius:var(--r-pill);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+
+/* LESSON DETAIL MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:24px;max-width:680px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal-header{padding:28px 28px 20px;border-bottom:2px solid var(--gray3);position:sticky;top:0;background:#fff;border-radius:24px 24px 0 0}
+.modal-close{position:absolute;top:20px;right:20px;background:var(--gray2);border:none;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;transition:background .15s}
+.modal-close:hover{background:var(--gray3)}
+.modal-tag{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:4px 12px;border-radius:var(--r-pill);margin-bottom:12px;display:inline-block}
+.modal-h{font-family:'Nunito',sans-serif;font-size:24px;font-weight:900;color:var(--navy);margin-bottom:6px}
+.modal-meta{font-size:13px;font-weight:700;color:var(--gray);display:flex;align-items:center;gap:12px}
+.modal-body{padding:24px 28px}
+.lesson-section{margin-bottom:24px}
+.lesson-section-h{font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.lesson-text{font-size:15px;font-weight:600;color:#4b5563;line-height:1.75}
+.lesson-tip-box{background:var(--green-pale);border:2px solid var(--green);border-radius:var(--r-sm);padding:16px;font-size:14px;font-weight:700;color:var(--green2);line-height:1.6}
+.lesson-warning-box{background:var(--red-pale);border:2px solid var(--red);border-radius:var(--r-sm);padding:16px;font-size:14px;font-weight:700;color:var(--red);line-height:1.6}
+.example-box{background:var(--navy);border-radius:var(--r-sm);padding:16px;font-size:14px;font-weight:700;color:#fff;line-height:1.7}
+.example-box .label{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:8px;display:block}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;align-items:flex-start;gap:12px;padding:12px;background:var(--gray2);border-radius:var(--r-sm)}
+.step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;color:#fff;flex-shrink:0}
+.step-text{font-size:14px;font-weight:700;color:var(--tx);line-height:1.5}
+.modal-footer{padding:20px 28px;border-top:2px solid var(--gray3);display:flex;gap:12px;align-items:center}
+.btn-modal{font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;padding:13px 28px;border-radius:var(--r-pill);cursor:pointer;transition:all .15s;text-transform:uppercase;letter-spacing:.06em;border:none}
+.btn-modal.green{background:var(--green);color:#fff;box-shadow:0 3px 0 var(--green2)}
+.btn-modal.green:hover{background:var(--green2);transform:translateY(-1px)}
+.btn-modal.close{background:var(--gray2);color:var(--gray)}
+.btn-modal.close:hover{background:var(--gray3)}
+
+@media(max-width:900px){.lessons-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:680px){.lessons-grid{grid-template-columns:repeat(3,1fr)}.lessons-header{flex-direction:column;align-items:flex-start}}
+@media(max-width:480px){.lessons-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="logo">🦉 0<span>to</span>160</a>
+    <div class="nav-right">
+      <a href="mock-test.html" class="btn-nav">Пробный тест</a>
+      <a href="activate.html" class="btn-nav-g">🔑 Активация</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="page-in">
+    <!-- HEADER -->
+    <div class="lessons-header">
+      <div class="lessons-header-left">
+        <h1>📚 Все уроки</h1>
+        <p>20 уроков от основ до продвинутых стратегий.<br>Первые 5 уроков открыты бесплатно.</p>
+      </div>
+      <div class="progress-overview">
+        <div class="prog-circle">
+          <svg width="80" height="80">
+            <circle cx="40" cy="40" r="33" fill="none" stroke="#e5e5e5" stroke-width="7"/>
+            <circle cx="40" cy="40" r="33" fill="none" stroke="#58cc02" stroke-width="7"
+              stroke-dasharray="207" stroke-dashoffset="177" stroke-linecap="round"/>
+          </svg>
+          <div class="prog-circle-text">15%<small>готов</small></div>
+        </div>
+        <div class="prog-stats">
+          <div class="prog-stat"><div class="prog-stat-num" style="color:var(--green)">3</div><div class="prog-stat-label">Пройдено</div></div>
+          <div class="prog-stat"><div class="prog-stat-num">20</div><div class="prog-stat-label">Всего</div></div>
+          <div class="prog-stat"><div class="prog-stat-num" style="color:var(--gold)">5</div><div class="prog-stat-label">Серия дней</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 1 -->
+    <div class="path-section">
+      <div class="path-section-header">
+        <div class="path-section-tag" style="background:var(--green)">Этап 1</div>
+        <div class="path-section-title">Основы и формат теста</div>
+        <div class="path-section-meta">Уроки 1–5 · Бесплатно</div>
+      </div>
+      <div class="lessons-grid">
+        <a href="#" class="lesson-card available completed" data-color="green" data-lesson="1" onclick="openLesson(1,event)">
+          <div class="lesson-num">Урок 1</div>
+          <span class="lesson-icon">🦉</span>
+          <div class="lesson-name">Что такое DET</div>
+          <span class="lesson-badge badge-done">✓ Готово</span>
+        </a>
+        <a href="#" class="lesson-card available completed" data-color="green" data-lesson="2" onclick="openLesson(2,event)">
+          <div class="lesson-num">Урок 2</div>
+          <span class="lesson-icon">📊</span>
+          <div class="lesson-name">Как считаются баллы</div>
+          <span class="lesson-badge badge-done">✓ Готово</span>
+        </a>
+        <a href="#" class="lesson-card available completed" data-color="green" data-lesson="3" onclick="openLesson(3,event)">
+          <div class="lesson-num">Урок 3</div>
+          <span class="lesson-icon">🧠</span>
+          <div class="lesson-name">Как думает AI-проверщик</div>
+          <span class="lesson-badge badge-done">✓ Готово</span>
+        </a>
+        <a href="#" class="lesson-card available current" data-color="blue" data-lesson="4" onclick="openLesson(4,event)">
+          <div class="current-badge">👆 Текущий</div>
+          <div class="lesson-num">Урок 4</div>
+          <span class="lesson-icon">⏱️</span>
+          <div class="lesson-name">Тайм-менеджмент на тесте</div>
+          <span class="lesson-badge badge-free">Бесплатно</span>
+        </a>
+        <a href="#" class="lesson-card available" data-color="green" data-lesson="5" onclick="openLesson(5,event)">
+          <div class="lesson-num">Урок 5</div>
+          <span class="lesson-icon">🎯</span>
+          <div class="lesson-name">Топ-10 стратегий DET</div>
+          <span class="lesson-badge badge-free">Бесплатно</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- STAGE 2 -->
+    <div class="path-section">
+      <div class="path-section-header">
+        <div class="path-section-tag" style="background:var(--blue)">Этап 2</div>
+        <div class="path-section-title">Чтение и словарный запас</div>
+        <div class="path-section-meta">Уроки 6–10 · Полный доступ</div>
+      </div>
+      <div class="lessons-grid">
+        <a href="#" class="lesson-card locked" data-color="blue" data-lesson="6" onclick="openLesson(6,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 6</div>
+          <span class="lesson-icon">📖</span>
+          <div class="lesson-name">Read and Complete: стратегия</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+        <a href="#" class="lesson-card locked" data-color="blue" data-lesson="7" onclick="openLesson(7,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 7</div>
+          <span class="lesson-icon">🔤</span>
+          <div class="lesson-name">Словарный запас: частотные слова DET</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+        <a href="#" class="lesson-card locked" data-color="blue" data-lesson="8" onclick="openLesson(8,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 8</div>
+          <span class="lesson-icon">🧩</span>
+          <div class="lesson-name">Interactive Reading: реальные слова</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+        <a href="#" class="lesson-card locked" data-color="blue" data-lesson="9" onclick="openLesson(9,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 9</div>
+          <span class="lesson-icon">✏️</span>
+          <div class="lesson-name">Fill in the Blanks: грамматика</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+        <a href="#" class="lesson-card locked" data-color="blue" data-lesson="10" onclick="openLesson(10,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 10</div>
+          <span class="lesson-icon">💡</span>
+          <div class="lesson-name">Финальные стратегии чтения</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- STAGE 3 -->
+    <div class="path-section">
+      <div class="path-section-header">
+        <div class="path-section-tag" style="background:var(--purple)">Этап 3</div>
+        <div class="path-section-title">Говорение и аудирование</div>
+        <div class="path-section-meta">Уроки 11–15 · Полный доступ</div>
+      </div>
+      <div class="lessons-grid">
+        <a href="#" class="lesson-card locked" data-color="purple" data-lesson="11" onclick="openLesson(11,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 11</div>
+          <span class="lesson-icon">📸</span>
+          <div class="lesson-name">Speak About the Photo</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+        <a href="#" class="lesson-card locked" data-color="purple" data-lesson="12" onclick="openLesson(12,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 12</div>
+          <span class="lesson-icon">🎙️</span>
+          <div class="lesson-name">Speak About the Topic</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+        <a href="#" class="lesson-card locked" data-color="purple" data-lesson="13" onclick="openLesson(13,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 13</div>
+          <span class="lesson-icon">📢</span>
+          <div class="lesson-name">Read Aloud: произношение</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+        <a href="#" class="lesson-card locked" data-color="purple" data-lesson="14" onclick="openLesson(14,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 14</div>
+          <span class="lesson-icon">👂</span>
+          <div class="lesson-name">Listen and Type</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+        <a href="#" class="lesson-card locked" data-color="purple" data-lesson="15" onclick="openLesson(15,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 15</div>
+          <span class="lesson-icon">🗣️</span>
+          <div class="lesson-name">Произношение и акцент</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- STAGE 4 -->
+    <div class="path-section">
+      <div class="path-section-header">
+        <div class="path-section-tag" style="background:var(--gold);color:#3a3000">Этап 4</div>
+        <div class="path-section-title">Письмо и финальная подготовка</div>
+        <div class="path-section-meta">Уроки 16–20 · Полный доступ</div>
+      </div>
+      <div class="lessons-grid">
+        <a href="#" class="lesson-card locked" data-color="gold" data-lesson="16" onclick="openLesson(16,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 16</div>
+          <span class="lesson-icon">🖼️</span>
+          <div class="lesson-name">Write About the Photo</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+        <a href="#" class="lesson-card locked" data-color="gold" data-lesson="17" onclick="openLesson(17,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 17</div>
+          <span class="lesson-icon">📝</span>
+          <div class="lesson-name">Write About the Topic: эссе</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+        <a href="#" class="lesson-card locked" data-color="gold" data-lesson="18" onclick="openLesson(18,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 18</div>
+          <span class="lesson-icon">❌</span>
+          <div class="lesson-name">Типичные ошибки на 140→160</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+        <a href="#" class="lesson-card locked" data-color="gold" data-lesson="19" onclick="openLesson(19,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 19</div>
+          <span class="lesson-icon">🚀</span>
+          <div class="lesson-name">День перед тестом: финальный план</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+        <a href="#" class="lesson-card locked" data-color="gold" data-lesson="20" onclick="openLesson(20,event)">
+          <div class="lock-icon">🔒</div>
+          <div class="lesson-num">Урок 20</div>
+          <span class="lesson-icon">🧪</span>
+          <div class="lesson-name">Полный пробный тест DET</div>
+          <span class="lesson-badge badge-pro">Практика</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<script>
+const LESSONS_DATA = {
+  1:{
+    icon:'🦉',title:'Что такое Duolingo English Test',skill:'Основы',color:'#58cc02',free:true,time:'15 мин',
+    content:`
+      <div class="lesson-section">
+        <div class="lesson-section-h">📋 Формат теста</div>
+        <div class="lesson-text">Duolingo English Test (DET) — онлайн экзамен по английскому языку, принимаемый в более чем 5000 университетах мира. Тест занимает около 60 минут и проводится дома под наблюдением AI.</div>
+      </div>
+      <div class="lesson-section">
+        <div class="lesson-section-h">📊 Структура теста</div>
+        <div class="steps">
+          <div class="step"><div class="step-num" style="background:var(--blue)">1</div><div class="step-text"><strong>Adaptive Section (45 мин)</strong> — основная часть. Адаптируется под твой уровень. Чем лучше отвечаешь, тем сложнее вопросы.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--purple)">2</div><div class="step-text"><strong>Video Interview (10 мин)</strong> — 6 вопросов. Отвечаешь видео. Не влияет на основной балл, но отправляется в университеты.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--green)">3</div><div class="step-text"><strong>Writing Sample (10 мин)</strong> — два эссе. Также отправляется в вузы как дополнительный материал.</div></div>
+        </div>
+      </div>
+      <div class="lesson-section">
+        <div class="lesson-tip-box">💡 Ключевое: Adaptive Section — именно здесь считаются твои баллы 10–160. Именно на неё нужно сделать акцент в подготовке.</div>
+      </div>
+      <div class="lesson-section">
+        <div class="lesson-section-h">🎯 Шкала баллов DET</div>
+        <div class="lesson-text">Шкала от 10 до 160. Большинство топ-университетов требуют:<br><br>• 110–120 — хороший уровень (многие хорошие университеты)<br>• 120–135 — сильный результат (топ-100 QS)<br>• 135+ — высокий балл (MIT, Stanford, Ivy League)<br>• 140–160 — превосходный результат</div>
+      </div>
+    `
+  },
+  2:{
+    icon:'📊',title:'Как считаются баллы DET',skill:'Основы',color:'#58cc02',free:true,time:'20 мин',
+    content:`
+      <div class="lesson-section">
+        <div class="lesson-section-h">🤖 Adaptive алгоритм</div>
+        <div class="lesson-text">DET использует IRT (Item Response Theory) — адаптивную систему. Это значит: если ты отвечаешь правильно, следующий вопрос становится сложнее, и за него начисляется больше баллов. Если ошибаешься — легче.</div>
+      </div>
+      <div class="lesson-section">
+        <div class="lesson-tip-box">💡 Стратегия: Правильный ответ на сложный вопрос даёт больше очков, чем правильный ответ на лёгкий. Не торопись — думай перед ответом.</div>
+      </div>
+      <div class="lesson-section">
+        <div class="lesson-section-h">📈 Что влияет на итоговый балл</div>
+        <div class="steps">
+          <div class="step"><div class="step-num" style="background:var(--green)">✓</div><div class="step-text"><strong>Правильность ответов</strong> — главный фактор. Каждый правильный ответ увеличивает сложность.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--blue)">✓</div><div class="step-text"><strong>Скорость</strong> — DET учитывает время ответа. Слишком быстро = подозрительно. Слишком медленно = неуверенность.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--purple)">✓</div><div class="step-text"><strong>Разнообразие навыков</strong> — тест оценивает чтение, письмо, говорение, аудирование. Слабость в одном снижает общий балл.</div></div>
+        </div>
+      </div>
+      <div class="lesson-section">
+        <div class="lesson-warning-box">⚠️ Нельзя пропускать вопросы! Каждый пропуск сигнализирует AI о незнании. Даже если не уверен — отвечай.</div>
+      </div>
+      <div class="lesson-section">
+        <div class="lesson-section-h">🔢 Subscore — подбаллы</div>
+        <div class="lesson-text">Кроме общего балла (10–160) ты получаешь подбаллы по 4 навыкам:<br><br><strong>Literacy</strong> (чтение + письмо) · <strong>Comprehension</strong> (аудирование + чтение) · <strong>Conversation</strong> (говорение + аудирование) · <strong>Production</strong> (говорение + письмо)<br><br>Некоторые университеты смотрят на подбаллы — важно развивать все навыки равномерно.</div>
+      </div>
+    `
+  },
+  3:{
+    icon:'🧠',title:'Как думает AI-проверщик DET',skill:'Основы',color:'#58cc02',free:true,time:'20 мин',
+    content:`
+      <div class="lesson-section">
+        <div class="lesson-section-h">🤖 Кто проверяет тест?</div>
+        <div class="lesson-text">Твои ответы оцениваются AI-системой Duolingo + командой живых проверяющих. AI проверяет автоматически, люди — перепроверяют подозрительные случаи. Если AI находит несоответствия — результат могут аннулировать.</div>
+      </div>
+      <div class="lesson-section">
+        <div class="lesson-section-h">📝 Как AI оценивает письмо и говорение</div>
+        <div class="steps">
+          <div class="step"><div class="step-num" style="background:var(--green)">1</div><div class="step-text"><strong>Грамматическая точность</strong> — правильность конструкций, согласование времён, артикли.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--blue)">2</div><div class="step-text"><strong>Лексическое разнообразие</strong> — использование разных слов. Повторения одних и тех же слов снижают балл.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--purple)">3</div><div class="step-text"><strong>Связность и когерентность</strong> — логичная структура ответа. Используй коннекторы: Furthermore, However, In addition.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--gold)">4</div><div class="step-text"><strong>Соответствие теме</strong> — отвечай именно на вопрос. Off-topic = низкий балл.</div></div>
+        </div>
+      </div>
+      <div class="lesson-section">
+        <div class="example-box">
+          <span class="label">❌ Слабый ответ (Write About the Photo)</span>
+          "There is a person in the photo. The person is doing something. It is a nice photo."
+        </div>
+      </div>
+      <div class="lesson-section">
+        <div class="example-box">
+          <span class="label">✓ Сильный ответ на 140+ (Write About the Photo)</span>
+          "A focused researcher in protective gloves is carefully examining specimens under a microscope in a modern laboratory, suggesting ongoing scientific investigation."
+        </div>
+      </div>
+      <div class="lesson-section">
+        <div class="lesson-tip-box">💡 Золотое правило: Пиши/говори как образованный носитель языка. Академический стиль, конкретные детали, разнообразная лексика.</div>
+      </div>
+    `
+  },
+  4:{
+    icon:'⏱️',title:'Тайм-менеджмент на тесте',skill:'Основы',color:'#1cb0f6',free:true,time:'15 мин',
+    content:`
+      <div class="lesson-section">
+        <div class="lesson-section-h">⏱️ Время на каждый тип вопроса</div>
+        <div class="steps">
+          <div class="step"><div class="step-num" style="background:var(--green)">📖</div><div class="step-text"><strong>Read & Complete:</strong> 30–45 секунд. Читай быстро, используй контекст.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--blue)">🔤</div><div class="step-text"><strong>Interactive Reading (real words):</strong> 10–15 сек на слово. Решай интуитивно.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--purple)">✍️</div><div class="step-text"><strong>Write About the Photo:</strong> 1 минута. 30 сек — думай, 30 сек — пиши.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--red)">👂</div><div class="step-text"><strong>Listen & Type:</strong> 30 сек. Слушай полностью, потом пиши — не пытайся одновременно.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--gold)">🎤</div><div class="step-text"><strong>Speak About the Photo:</strong> 90 сек. 15 сек — план, 75 сек — говори без пауз.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--purple)">🎙️</div><div class="step-text"><strong>Speak About the Topic:</strong> 3 минуты. Структурируй: тезис → аргументы → вывод.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--blue)">✏️</div><div class="step-text"><strong>Write About the Topic:</strong> 3–5 минут. 1 мин — план, 3-4 мин — текст.</div></div>
+        </div>
+      </div>
+      <div class="lesson-section">
+        <div class="lesson-warning-box">⚠️ Главная ошибка: тратить слишком много времени на один вопрос. Если застрял — быстро двигайся дальше. Незаконченный вопрос хуже среднего ответа.</div>
+      </div>
+      <div class="lesson-section">
+        <div class="lesson-tip-box">💡 Совет: Тренируйся под таймером. Используй пробный тест на нашей платформе — там реальные таймеры как в DET.</div>
+      </div>
+    `
+  },
+  5:{
+    icon:'🎯',title:'Топ-10 стратегий DET',skill:'Основы',color:'#58cc02',free:true,time:'25 мин',
+    content:`
+      <div class="lesson-section">
+        <div class="steps">
+          <div class="step"><div class="step-num" style="background:var(--green)">1</div><div class="step-text"><strong>Никогда не пропускай вопросы.</strong> Пропуск = самый низкий балл. Угадывай если не знаешь.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--blue)">2</div><div class="step-text"><strong>Для Read & Complete:</strong> читай всё предложение целиком, потом смотри на пропуск. Контекст подскажет правильный суффикс.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--purple)">3</div><div class="step-text"><strong>Для Real Words:</strong> если слово "не звучит" по-английски — это не настоящее слово. Доверяй интуиции.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--gold)">4</div><div class="step-text"><strong>Для Write About the Photo:</strong> одно длинное, точное предложение лучше двух простых. Используй participle clauses.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--red)">5</div><div class="step-text"><strong>Для Speak About the Topic:</strong> используй шаблон. "I believe... because... For example... However... In conclusion..." Шаблон показывает структуру.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--green)">6</div><div class="step-text"><strong>Лексика важнее всего.</strong> Замени простые слова на академические: "important" → "significant/crucial", "use" → "utilize/employ".</div></div>
+          <div class="step"><div class="step-num" style="background:var(--blue)">7</div><div class="step-text"><strong>Для Listen & Type:</strong> прослушай полностью до конца, потом начинай писать. Пиши точно — каждое слово, артикли, предлоги.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--purple)">8</div><div class="step-text"><strong>Не повторяй слова.</strong> AI засекает повторы. "The photo shows... The image depicts... We can see..." — чередуй синонимы.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--gold)">9</div><div class="step-text"><strong>Говори без пауз.</strong> Длинные паузы снижают балл за fluency. Лучше сказать "That is a good question" пока думаешь, чем молчать.</div></div>
+          <div class="step"><div class="step-num" style="background:var(--red)">10</div><div class="step-text"><strong>Тренируй все 9 типов вопросов одинаково.</strong> Слабость даже в одном типе тянет общий балл вниз.</div></div>
+        </div>
+      </div>
+      <div class="lesson-section">
+        <div class="lesson-tip-box">🎯 Итог: DET — это не просто тест на знание английского. Это тест на знание формата DET. Знаешь формат — знаешь как набрать баллы.</div>
+      </div>
+    `
+  },
+};
+
+// Locked lessons data
+for(let i=6;i<=20;i++){
+  LESSONS_DATA[i]={
+    icon:['📖','🔤','🧩','✏️','💡','📸','🎙️','📢','👂','🗣️','🖼️','📝','❌','🚀','🧪'][i-6],
+    title:[
+      'Read and Complete: стратегия','Словарный запас: частотные слова DET',
+      'Interactive Reading: реальные слова','Fill in the Blanks: грамматика',
+      'Финальные стратегии чтения','Speak About the Photo','Speak About the Topic',
+      'Read Aloud: произношение','Listen and Type','Произношение и акцент',
+      'Write About the Photo','Write About the Topic: эссе','Типичные ошибки на 140→160',
+      'День перед тестом: финальный план','Полный пробный тест DET'
+    ][i-6],
+    locked:true,skill:['Чтение','Словарный','Чтение','Грамматика','Чтение','Говорение','Говорение','Произношение','Аудирование','Произношение','Письмо','Письмо','Стратегии','Подготовка','Тест'][i-6],
+    color:'#afafaf',free:false,time:'20–30 мин',
+    content:`<div style="text-align:center;padding:32px">
+      <div style="font-size:64px;margin-bottom:16px">🔒</div>
+      <div style="font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--navy);margin-bottom:12px">Урок доступен в полном курсе</div>
+      <div style="font-size:15px;font-weight:600;color:var(--gray);margin-bottom:24px;line-height:1.6">Купи полный доступ, чтобы получить все 20 уроков,<br>500+ вопросов практики и пробный тест DET.</div>
+      <a href="https://wa.me/+77772327571?text=Хочу+купить+0to160+практику" style="display:inline-block;background:var(--green);color:#fff;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;padding:14px 32px;border-radius:var(--r-pill);text-decoration:none;box-shadow:0 3px 0 var(--green2)">Купить доступ — 19 900 ₸ →</a>
+      <div style="margin-top:12px;font-size:13px;font-weight:700;color:var(--gray)">или <a href="activate.html" style="color:var(--green2)">введи код активации</a> если уже оплатил</div>
+    </div>`
+  };
+}
+
+function openLesson(num, e){
+  e.preventDefault();
+  const data=LESSONS_DATA[num];
+  if(!data) return;
+  const color=data.free?'var(--green)':(data.locked?'var(--gray)':'var(--blue)');
+  const badge=data.free?'<span style="background:var(--green-pale);color:var(--green2);font-size:11px;font-weight:900;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.06em">Бесплатно</span>':'<span style="background:var(--gold-pale);color:#9a7a00;font-size:11px;font-weight:900;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.06em">Полный доступ</span>';
+  document.getElementById('modal-content').innerHTML=`
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <div class="modal-tag" style="background:${color}22;color:${color}">Урок ${num}</div>
+      <div class="modal-h">${data.icon} ${data.title}</div>
+      <div class="modal-meta">${badge} <span>⏱️ ${data.time}</span> <span>🎯 ${data.skill}</span></div>
+    </div>
+    <div class="modal-body">${data.content}</div>
+    ${!data.locked?`<div class="modal-footer">
+      <button class="btn-modal green" onclick="markDone(${num})">✓ Урок пройден</button>
+      <button class="btn-modal close" onclick="closeModalDirect()">Закрыть</button>
+    </div>`:''}
+  `;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e){
+  if(e.target.id==='modal') closeModalDirect();
+}
+function closeModalDirect(){
+  document.getElementById('modal').classList.remove('open');
+}
+function markDone(num){
+  closeModalDirect();
+  const card=document.querySelector(`[data-lesson="${num}"]`);
+  if(card){
+    card.classList.remove('current','available');
+    card.classList.add('completed');
+    const badge=card.querySelector('.lesson-badge');
+    if(badge){badge.className='lesson-badge badge-done';badge.textContent='✓ Готово';}
+    const curr=card.querySelector('.current-badge');
+    if(curr) curr.remove();
+  }
+}
+</script>
+</body>
+</html>
